@@ -51,14 +51,22 @@
 					<h:outputText value="Document Information List" />
 				</h2>
 				</div>
-					<h:panelGroup>
+				<h:panelGroup>
 				<p:commandButton id="showmatrix" ajax="false" value="Matrix Formation"
 						action="#{docSearchAction.showMatrix}" 
-						update=":documentSearchForm" style="color:#006ECC;margin:5px 0px 50px 500px;height:40px;font-size : 15px ;	font-weight: bold;" />
+						update=":documentSearchForm" style="color:#006ECC;margin:5px 0px 50px 400px;height:40px;font-size : 13px ;	font-weight: bold;" />
+				<p:commandButton id="showSingularMatrix" ajax="false" value="Singular Value Matrix"
+						action="#{docSearchAction.showSingularValue}" 
+						update=":documentSearchForm" style="color:#006ECC;margin:5px 0px 50px 20px;height:40px;font-size : 13px ;	font-weight: bold;" />
+				
+				<p:commandButton id="eigenValueMatrix" ajax="false" value="Eigen Value Matrix"
+						action="#{docSearchAction.showEigenValueMatrix}" 
+						update=":documentSearchForm" style="color:#006ECC;margin:5px 0px 50px 20px;height:40px;font-size : 13px ;	font-weight: bold;" />		
+				
 						
 				<p:commandButton id="calcuateUmatrix" ajax="false" value="Calculate Matrix"
 						action="#{docSearchAction.calculateUMatrix}" 
-						update=":documentSearchForm" style="color:#006ECC;margin:5px 0px 50px 20px;height:40px;font-size : 15px ;	font-weight: bold;" />		
+						update=":documentSearchForm" style="color:#006ECC;margin:5px 0px 50px 20px;height:40px;font-size : 13px ;	font-weight: bold;" />		
 				</h:panelGroup>
 				
 			

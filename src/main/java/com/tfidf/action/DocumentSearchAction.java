@@ -112,9 +112,20 @@ public class DocumentSearchAction implements Serializable{
 	 return "documentMatrixShow";
 	}
 	
+	public String showEigenValueMatrix() 
+	{
+	 return "eigenvalueMatrixShow";
+	}
+	
 	public String calculateUMatrix() 
 	{
 	 return "umatrixShow";
 	}
+	public String showSingularValue()
+	{
+		return "singularmatrixShow";
+	}
+	
+
 
 }

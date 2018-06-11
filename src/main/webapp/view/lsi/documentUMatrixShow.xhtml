@@ -9,7 +9,7 @@
 	<ui:define name="content">
 		<h:form id="similarWordCountForm">
 			<h1 style="color:#006ECC">
-				<h:outputText value="Similar Word Count on each Document By Matrix View"  />
+				<h:outputText value="U Matrix List by each Document"  />
 			</h1>
 			 <p:messages globalOnly="true" showDetail="true" showSummary="true" autoUpdate="true" closable="true" />
 			<p:separator styleClass="color:#006ECC"></p:separator>
@@ -17,18 +17,12 @@
 			
 	 <div class="ui-grid">
 			<div class="ui-grid-row">
-			<div class="ui-grid-col-2-responsive">
-			
-				<h2 style="color:#006ECC">
-					<h:outputText value="U Matrix List by each Document" />
-				</h2>
-				</div> 
-				
+							
 			
 			</div>			
 			</div>
 				<p:scrollPanel style="width:500px;height:450px">
-			 <h:panelGrid columns="#{umatrixCalculation.columncount}" cellspacing="20px">
+			 <h:panelGrid cellpadding="7" columns="#{umatrixCalculation.columncount}" >
        		  <c:forEach var="row" items="#{umatrixCalculation.umatrix}">
 
             		<c:forEach var="value" items="#{row}">

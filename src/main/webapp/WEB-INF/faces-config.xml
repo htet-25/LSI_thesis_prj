@@ -27,43 +27,56 @@
 		<from-view-id>/*</from-view-id>
 			<navigation-case>
 				<from-outcome>documentSearch</from-outcome>
-				<to-view-id>/view/tfidf/documentSearch.xhtml</to-view-id>
+				<to-view-id>/view/lsi/documentSearch.xhtml</to-view-id>
 				<redirect />
 			</navigation-case>
 			
 			<navigation-case>
 				<from-outcome>documentDetail</from-outcome>
-				<to-view-id>/view/tfidf/documentDetail.xhtml</to-view-id>
+				<to-view-id>/view/lsi/documentDetail.xhtml</to-view-id>
 				<redirect />
 			</navigation-case>
 			
 			<navigation-case>
 				<from-outcome>documentDetail</from-outcome>
-				<to-view-id>/view/tfidf/documentDelete.xhtml</to-view-id>
+				<to-view-id>/view/lsi/documentDelete.xhtml</to-view-id>
 				<redirect />
 			</navigation-case>
 			
 			<navigation-case>
 				<from-outcome>doucmentResult</from-outcome>
-				<to-view-id>/view/tfidf/documentSimilarityResult.xhtml</to-view-id>
+				<to-view-id>/view/lsi/documentSimilarityResult.xhtml</to-view-id>
 				<redirect />
 			</navigation-case>
 			
 			<navigation-case>
 				<from-outcome>documentMatrixShow</from-outcome>
-				<to-view-id>/view/tfidf/documentMatrixShow.xhtml</to-view-id>
+				<to-view-id>/view/lsi/documentMatrixShow.xhtml</to-view-id>
 				<redirect />
 			</navigation-case>
 			
 			<navigation-case>
 				<from-outcome>umatrixShow</from-outcome>
-				<to-view-id>/view/tfidf/documentUMatrixShow.xhtml</to-view-id>
+				<to-view-id>/view/lsi/documentUMatrixShow.xhtml</to-view-id>
 				<redirect />
 			</navigation-case>
 			
 			<navigation-case>
+				<from-outcome>singularmatrixShow</from-outcome>
+				<to-view-id>/view/lsi/documentSingularMatrix.xhtml</to-view-id>
+				<redirect />
+			</navigation-case>
+			<navigation-case>
+			
+			<from-outcome>eigenvalueMatrixShow</from-outcome>
+				<to-view-id>/view/lsi/documentEigenValueMatrix.xhtml</to-view-id>
+				<redirect />
+			</navigation-case>
+			
+			
+			<navigation-case>
 				<from-outcome>WordList</from-outcome>
-				<to-view-id>/view/tfidf/WordList.xhtml</to-view-id>
+				<to-view-id>/view/lsi/WordList.xhtml</to-view-id>
 				<redirect />
 			</navigation-case>
 			
