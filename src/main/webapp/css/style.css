@@ -414,4 +414,12 @@ max-height: 150px !important;
 	width:110px;
 }
 
+.about{
+	 
+    background-size: cover;
+    background-repeat: no-repeat; 
+    background-attachment:fixed;
+	position: relative;
+    height:530px; 
+}
 
