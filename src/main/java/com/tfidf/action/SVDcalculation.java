@@ -1,0 +1,163 @@
+package com.tfidf.action;
+
+import java.io.Serializable;
+import java.sql.SQLException;
+
+import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
+import javax.faces.bean.ManagedBean;
+import javax.faces.bean.ViewScoped;
+import javax.faces.context.FacesContext;
+import javax.servlet.http.HttpSession;
+
+import com.tfidf.dao.DocumentDao;
+
+@ManagedBean(name = "svdcalculation")
+@ViewScoped
+public class SVDcalculation implements Serializable{
+	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	
+	boolean sbut;
+	boolean ubut;
+	boolean vbut;
+	String previousbut;
+	
+	@PostConstruct
+	public void init()
+	{
+		FacesContext facesContext = FacesContext.getCurrentInstance();
+		HttpSession session = (HttpSession) facesContext.getExternalContext().getSession(true);
+		previousbut =  (String) session.getAttribute("previousbut");
+		if(previousbut != null)
+		{
+			if(previousbut.equals("showmatrix"))
+			{
+				this.sbut = false;
+				this.ubut = true;
+				this.vbut = true;
+			}
+			else if(previousbut.equals("sbut"))
+			{
+				this.sbut = false;
+				this.vbut = false;
+				this.ubut = true;
+			}
+			else if(previousbut.equals("vbut"))
+			{
+				this.sbut = false;
+				this.vbut = false;
+				this.ubut = false;
+			}else
+			{
+				this.sbut = true;
+				this.ubut = true;
+				this.vbut = true;
+			}
+		}else
+		{
+			this.sbut = true;
+			this.ubut = true;
+			this.vbut = true;
+		}
+		
+	}
+	
+	
+
+	public boolean isVbut() {
+		return vbut;
+	}
+
+
+
+	public void setVbut(boolean vbut) {
+		this.vbut = vbut;
+	}
+
+
+
+	public boolean isSbut() {
+		return sbut;
+	}
+
+	public void setSbut(boolean sbut) {
+		this.sbut = sbut;
+	}
+
+	public boolean isUbut() {
+		return ubut;
+	}
+
+	public void setUbut(boolean ubut) {
+		this.ubut = ubut;
+	}
+
+	public String showMatrix() 
+	{
+		FacesContext facesContext = FacesContext.getCurrentInstance();
+		HttpSession session = (HttpSession) facesContext.getExternalContext().getSession(true);
+		session.setAttribute("previousbut", "showmatrix");
+	 return "documentMatrixShow";
+	}
+	
+	public String showEigenValueMatrix() 
+	{
+		FacesContext facesContext = FacesContext.getCurrentInstance();
+		HttpSession session = (HttpSession) facesContext.getExternalContext().getSession(true);
+		session.setAttribute("previousbut", "vbut");
+	 return "eigenvalueMatrixShow";
+	}
+	
+	public String calculateUMatrix() 
+	{
+		FacesContext facesContext = FacesContext.getCurrentInstance();
+		HttpSession session = (HttpSession) facesContext.getExternalContext().getSession(true);
+		session.setAttribute("previousbut", "ubut");
+
+	 return "umatrixShow";
+	}
+	public String showSingularValue()
+	{
+		FacesContext facesContext = FacesContext.getCurrentInstance();
+		HttpSession session = (HttpSession) facesContext.getExternalContext().getSession(true);
+		session.setAttribute("previousbut", "sbut");
+
+		return "singularmatrixShow";
+	}
+	
+	public String viewallDocument()
+	{
+		return "documentSearch";
+	}
+	
+	public String deleteAllData()
+	{
+		DocumentDao documentDao = new DocumentDao();
+
+		try {
+			if(documentDao.deleteALlData())
+			{
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Delete All Data Successfully."));
+				return null;
+			}else
+			{
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "INFO!", "Can't Delete."));
+				return null;
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "INFO!", "Can't Delete."));
+			return null;
+		}
+		
+		
+		
+	}
+	
+
+}

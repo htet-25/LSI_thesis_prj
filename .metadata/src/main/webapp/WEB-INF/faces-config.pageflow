@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <pageflow:Pageflow xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:pageflow="http://www.sybase.com/suade/pageflow" id="pf147211054582917" configfile="/LSI/src/main/webapp/WEB-INF/faces-config.xml">
-  <nodes xsi:type="pageflow:PFPage" name="*" x="122" y="3442" id="pf14724439636060" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf15285207489612 pf15285207489613 pf15285207489614 pf15285207489615 pf15285207489616 pf15285207489617 pf15285207489618 pf15285207489619 pf15286886322980" path="/*"/>
+  <nodes xsi:type="pageflow:PFPage" name="*" x="122" y="3442" id="pf14724439636060" referenceLink="//@navigationRule.0/@fromViewId|" outlinks="pf15285207489612 pf15285207489613 pf15285207489614 pf15285207489615 pf15285207489616 pf15285207489617 pf15285207489618 pf15285207489619 pf15286886322980 pf15296423182480" path="/*"/>
   <nodes xsi:type="pageflow:PFPage" name="view/lsi/documentSearch.xhtml" id="pf152852074896110" referenceLink="//@navigationRule.0/@navigationCase.0/@toViewId|" inlinks="pf15285207489612" path="/view/lsi/documentSearch.xhtml"/>
   <nodes xsi:type="pageflow:PFPage" name="view/lsi/documentDetail.xhtml" id="pf152852074896111" referenceLink="//@navigationRule.0/@navigationCase.1/@toViewId|" inlinks="pf15285207489613" path="/view/lsi/documentDetail.xhtml"/>
   <nodes xsi:type="pageflow:PFPage" name="view/lsi/documentDelete.xhtml" id="pf152852074896112" referenceLink="//@navigationRule.0/@navigationCase.2/@toViewId|" inlinks="pf15285207489614" path="/view/lsi/documentDelete.xhtml"/>
   <nodes xsi:type="pageflow:PFPage" name="view/lsi/documentSimilarityResult.xhtml" id="pf152852074896113" referenceLink="//@navigationRule.0/@navigationCase.3/@toViewId|" inlinks="pf15285207489615" path="/view/lsi/documentSimilarityResult.xhtml"/>
   <nodes xsi:type="pageflow:PFPage" name="view/lsi/documentMatrixShow.xhtml" id="pf152852074896114" referenceLink="//@navigationRule.0/@navigationCase.4/@toViewId|" inlinks="pf15285207489616" path="/view/lsi/documentMatrixShow.xhtml"/>
   <nodes xsi:type="pageflow:PFPage" name="view/lsi/documentUMatrixShow.xhtml" id="pf152852074896115" referenceLink="//@navigationRule.0/@navigationCase.5/@toViewId|" inlinks="pf15285207489617" path="/view/lsi/documentUMatrixShow.xhtml"/>
-  <nodes xsi:type="pageflow:PFPage" name="view/lsi/documentSingularMatrix.xhtml" id="pf152852074896116" referenceLink="//@navigationRule.0/@navigationCase.7/@toViewId|" inlinks="pf15285207489618" path="/view/lsi/documentSingularMatrix.xhtml"/>
-  <nodes xsi:type="pageflow:PFPage" name="view/lsi/WordList.xhtml" id="pf152852074896117" referenceLink="//@navigationRule.0/@navigationCase.7/@toViewId|" inlinks="pf15285207489619" path="/view/lsi/WordList.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="view/lsi/documentSingularMatrix.xhtml" id="pf152852074896116" referenceLink="//@navigationRule.0/@navigationCase.6/@toViewId|" inlinks="pf15285207489618" path="/view/lsi/documentSingularMatrix.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="view/lsi/WordList.xhtml" id="pf152852074896117" referenceLink="//@navigationRule.0/@navigationCase.9/@toViewId|" inlinks="pf15285207489619" path="/view/lsi/WordList.xhtml"/>
   <nodes xsi:type="pageflow:PFPage" name="view/lsi/documentEigenValueMatrix.xhtml" id="pf15286886322991" referenceLink="//@navigationRule.0/@navigationCase.7/@toViewId|" inlinks="pf15286886322980" path="/view/lsi/documentEigenValueMatrix.xhtml"/>
+  <nodes xsi:type="pageflow:PFPage" name="view/lsi/SVDcalculation.xhtml" id="pf15296423182481" referenceLink="//@navigationRule.0/@navigationCase.9/@toViewId|" inlinks="pf15296423182480" path="/view/lsi/SVDcalculation.xhtml"/>
   <links id="pf15285207489612" target="pf152852074896110" source="pf14724439636060" outcome="documentSearch" redirect="true"/>
   <links id="pf15285207489613" target="pf152852074896111" source="pf14724439636060" outcome="documentDetail" redirect="true"/>
   <links id="pf15285207489614" target="pf152852074896112" source="pf14724439636060" outcome="documentDetail" redirect="true"/>
@@ -19,4 +20,5 @@
   <links id="pf15285207489618" target="pf152852074896116" source="pf14724439636060" outcome="singularmatrixShow" redirect="true"/>
   <links id="pf15285207489619" target="pf152852074896117" source="pf14724439636060" outcome="WordList" redirect="true"/>
   <links id="pf15286886322980" target="pf15286886322991" source="pf14724439636060" outcome="eigenvalueMatrixShow" redirect="true"/>
+  <links id="pf15296423182480" target="pf15296423182481" source="pf14724439636060" outcome="SVDcalculation" redirect="true"/>
 </pageflow:Pageflow>

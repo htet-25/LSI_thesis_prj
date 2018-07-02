@@ -8,7 +8,7 @@
 	template="/view/common/standardLayout.xhtml">
 	<ui:define name="content">
 		<h:form id="singularValueForm">
-			<h1 style="color:#006ECC">
+			<h1>
 				<h:outputText value="Singular Values by Matrix View"  />
 			</h1>
 			 <p:messages globalOnly="true" showDetail="true" showSummary="true" autoUpdate="true" closable="true" />
@@ -36,7 +36,7 @@
 			</p:scrollPanel>
 		<p:commandButton id="back"
 						value="Back"
-						action="documentSearch" 
+						action="SVDcalculation" 
 						styleClass="btn"
 						update=":wordListForm" immediate="true" ajax="false">
 							<p:resetInput target="@form" />

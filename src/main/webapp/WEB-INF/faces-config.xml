@@ -80,5 +80,12 @@
 				<redirect />
 			</navigation-case>
 			
+			<navigation-case>
+				<from-outcome>SVDcalculation</from-outcome>
+				<to-view-id>/view/lsi/SVDcalculation.xhtml</to-view-id>
+				<redirect />
+			</navigation-case>
+			
+			
 		</navigation-rule>
 </faces-config>

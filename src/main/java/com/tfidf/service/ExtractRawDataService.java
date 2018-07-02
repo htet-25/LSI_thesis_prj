@@ -126,13 +126,25 @@ public class ExtractRawDataService {
 		{
 			WordData word = new WordData();
 			word.setWord(udata);
+			word.setCount(getCount(worList, udata));
 			res.add(word);
 		}
 		
 		return res;
 	}
 	
-
+	public static int getCount(ArrayList<String> orgwordlist, String term)
+	{
+		int count = 0;
+		for (String word : orgwordlist) 
+		{
+		   if (term.equalsIgnoreCase(word))
+		       count++;
+		}
+		
+		return count;
+	}
+	
 	public static double tf(List<String> doc, String term , WordData wordData,int maxPerCount) {
 	    double result = 0;
 	    for (String word : doc) {

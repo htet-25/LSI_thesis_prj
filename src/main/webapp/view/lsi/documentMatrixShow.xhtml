@@ -8,7 +8,7 @@
 	template="/view/common/standardLayout.xhtml">
 	<ui:define name="content">
 		<h:form id="similarWordCountForm">
-			<h1 style="color:#006ECC">
+			<h1>
 				<h:outputText value="Similar Word Count on each Document By Matrix View"  />
 			</h1>
 			 <p:messages globalOnly="true" showDetail="true" showSummary="true" autoUpdate="true" closable="true" />
@@ -19,7 +19,7 @@
 			<div class="ui-grid-row">
 			<div class="ui-grid-col-2-responsive">
 			
-				<h2 style="color:#006ECC">
+				<h2>
 					<h:outputText value="Same Word Count List by each Document" />
 				</h2>
 				</div> 
@@ -37,7 +37,7 @@
 			</p:scrollPanel>
 		<p:commandButton id="back"
 						value="Back"
-						action="documentSearch" 
+						action="SVDcalculation" 
 						styleClass="btn"
 						update=":wordListForm" immediate="true" ajax="false">
 							<p:resetInput target="@form" />

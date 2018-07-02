@@ -20,7 +20,8 @@ html, body {font-family: 'Roboto', sans-serif; font-size: 11px;  margin: 0px; pa
 
 ul.ui-menuitem-link, .ui-submenu-link, .ui-corner-all, .ui-menuitem-text
 	{
-	font-size: 15;
+	font-size: 25;
+	font-style: bold;
 }
 
 /* Submenu box size */
@@ -81,8 +82,6 @@ ul.ui-menuitem-link, .ui-submenu-link, .ui-corner-all, .ui-menuitem-text
 {
 	font-size : 15px !important;
 	color: #006ECC !important;
-	width:105px;
-	height:40px;
 	font-weight: bold;
 	margin:5px 0px 20px 15px;
 }
@@ -92,7 +91,7 @@ ul.ui-menuitem-link, .ui-submenu-link, .ui-corner-all, .ui-menuitem-text
 	font-size : 15px !important;
 	color: #006ECC !important;
 	width:110px;
-	height:40px;
+	height:50px;
 	font-weight: bold;
 	margin:5px 0px 20px 15px;
 }
@@ -415,11 +414,11 @@ max-height: 150px !important;
 }
 
 .about{
-	 
+	
     background-size: cover;
     background-repeat: no-repeat; 
     background-attachment:fixed;
 	position: relative;
-    height:530px; 
+    height:540px; 
 }
 

@@ -152,6 +152,11 @@ public class TfidfAction implements Serializable
 
 	}
 	
+	public String showcalculateSVD()
+	{
+		return "SVDcalculation";
+	}
+	
 	public  void createFile(UploadedFile file) throws IOException {
 	
 		InputStream in = file.getInputstream();
@@ -224,16 +229,9 @@ public class TfidfAction implements Serializable
 			}
 		}
 		}
-		
+			
 	}
 	
-	public static void main(String [] args)
-	{
-		ExtractRawDataService extractService = new ExtractRawDataService();
-		String test = "the 1 2 3 aA";
-		ArrayList<String> wordList =  extractService.extractWordsWithString(test);
-		ArrayList<String> ansList = extractService.removeStopWords(wordList);
-		System.out.print(ansList.get(0));
-	}
+	
 	
 }

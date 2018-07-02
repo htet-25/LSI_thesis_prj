@@ -64,7 +64,6 @@ public class EigenvaluesService {
 		 }
 			
 		Matrix U = new Matrix(matrixA).times(V).times(singularMatrix.inverse());
-		
 		for (int r=0; r < U.getRowDimension(); r++) {
 			
 			 for (int c=0; c<U.getColumnDimension(); c++) {

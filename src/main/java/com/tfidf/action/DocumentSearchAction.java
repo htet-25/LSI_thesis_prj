@@ -107,7 +107,7 @@ public class DocumentSearchAction implements Serializable{
 		return "passwordChange";
 	}
 	
-	public String showMatrix() 
+	/*public String showMatrix() 
 	{
 	 return "documentMatrixShow";
 	}
@@ -124,7 +124,7 @@ public class DocumentSearchAction implements Serializable{
 	public String showSingularValue()
 	{
 		return "singularmatrixShow";
-	}
+	}*/
 	
 
 

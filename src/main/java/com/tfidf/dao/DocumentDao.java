@@ -730,6 +730,25 @@ public class DocumentDao {
 		return true;
 	}
 	
+	public boolean deleteALlData() throws SQLException
+	{
+		String querydocument = "";
+		String queryword = "";
+		Connection con = null;
+		con = DataBaseConnection.getConnection();
+		PreparedStatement ps = null;
+		querydocument = "Truncate table DOCUMENT";
+		queryword = "Truncate table WORD_LIST";
+					
+		ps = con.prepareStatement(querydocument);
+							
+		ps.execute();
+		
+		ps = con.prepareStatement(queryword);
+		ps.execute();
+		
+		return true;
+	}
 	
 
 }

@@ -8,8 +8,8 @@
 	template="/view/common/standardLayout.xhtml">
 	<ui:define name="content">
 		<h:form id="SVDcalculation" enctype="multipart/form-data">
-			<h1 style="color:#006ECC">
-				<h:outputText  value="Document Registration" />
+			<h1>
+				<h:outputText  value="SVD Calculation" />
 			</h1>
 			 <p:messages globalOnly="true" showDetail="true" showSummary="true" autoUpdate="true" closable="true" />
 			<p:separator styleClass="color:#006ECC"></p:separator>
@@ -17,74 +17,64 @@
 			<p:panelGrid id="basicInformationGrid" columns="2"
 				columnClasses="width-20, width-80" layout="grid">
 
-				<p:outputLabel value="Document ID"
-					styleClass="required" />
+				<p:outputLabel value="To view all documents information"/>
 				<h:panelGroup>
-					<p:inputText id="id" label="Document ID" required="true" readonly="true"
-						maxlength="50" styleClass="width-30"
-						value="#{tfIdfSaveAction.docId}">
-						<f:validateLength maximum="50" />
-					</p:inputText>
-					<p:message for="id" />
+					<p:commandButton id="viewdocuments"
+						value="View All Document"
+						styleClass="btn"
+						action="#{svdcalculation.viewallDocument}" ajax="false" />
 				</h:panelGroup>
 
-				<p:outputLabel value="Document Name" />
+				<p:outputLabel value="To convert document to matrix format" />
 				<h:panelGroup>
-					<p:inputText id="name" label="Document Title" maxlength="50"
-						styleClass="width-30"
-						value="#{tfIdfSaveAction.document.name}">
-						<f:validateLength maximum="50" />
-					</p:inputText>
-					<p:message for="name" />
+					<p:commandButton id="matrixformation"
+						value="Matrix Formation"
+						styleClass="btn"
+						action="#{svdcalculation.showMatrix}" ajax="false" />
 				</h:panelGroup>							
 
-				<p:outputLabel value="Author Name"
-					styleClass="required" />
+				<p:outputLabel value="Singular Value(Concept Matrix S)" />
 				<h:panelGroup>
-					<p:inputText id="authname" label="Author Name" maxlength="50"
-						styleClass="width-30"
-						value="#{tfIdfSaveAction.document.authorName}">
-						<f:validateLength maximum="50" />
-					</p:inputText>
-					<p:message for="authname" />
-				</h:panelGroup>
+					<p:commandButton id="SingularValueMatrix"
+						value="Calculate S"
+						styleClass="btn"
+						action="#{svdcalculation.showSingularValue}" ajax="false" disabled="#{svdcalculation.sbut}"  >
+					<f:setPropertyActionListener value="#{false}" target="#{svdcalculation.sbut}"/>   
+						</p:commandButton>
+				</h:panelGroup>	
 
-				<p:outputLabel value="Description" />
+				<p:outputLabel value="Eigenvector(Document Concept Matrix V)" />
 				<h:panelGroup>
-					<p:inputTextarea id="description" rows="3" cols="50"
-						label="Description" autoResize="false" maxlength="500"
-						styleClass="width-60 text-area-noresize"
-						value="#{tfIdfSaveAction.document.description}">
-						<f:validateLength maximum="500" />
-					</p:inputTextarea>
-					<p:message for="description" />
-					<br/>
-				</h:panelGroup>
+					<p:commandButton id="EigenValueMatrix"
+						value="Calculate V"
+						styleClass="btn"
+						action="#{svdcalculation.showEigenValueMatrix}" ajax="false" disabled="#{svdcalculation.vbut}" >
+					<f:setPropertyActionListener value="#{false}" target="#{svdcalculation.vbut}"/>   
+						
+						</p:commandButton>
+				</h:panelGroup>	
+
 				
-				<p:outputLabel value="Document File Upload : " />
+				<p:outputLabel value="Term Concept Matrix(U)" />
 				<h:panelGroup>
-				 <p:growl id="messages" showDetail="true" />
- 				<p:fileUpload allowTypes="/(\.)(pdf)$/" value="#{tfIdfSaveAction.docFile}" mode="simple" skinSimple="true"/>
-				<br/>
-				</h:panelGroup>
+					<p:commandButton id="uMatrix"
+						value="Calculate U"
+						styleClass="btn"
+						action="#{svdcalculation.calculateUMatrix}" ajax="false" disabled="#{svdcalculation.ubut}" >
+						<f:setPropertyActionListener value="#{false}" target="#{svdcalculation.ubut}"/>
+						</p:commandButton>
+				</h:panelGroup>	
 				
+					<p:outputLabel value=" " />
+				<h:panelGroup>
+					<p:commandButton id="restartTrainingPhase"
+						value="Restart the Training Phase"
+						styleClass="btn"
+						action="#{svdcalculation.deleteAllData}" ajax="false" />
+				</h:panelGroup>					
 																
 			</p:panelGrid>
-				<p:commandButton id="register"
-						value="Insert"
-						update=":documentRegisterForm"
-						process="documentRegisterForm"
-						styleClass="btn"
-						action="#{tfIdfSaveAction.register}" ajax="false" />
-					<p:spacer width="5"></p:spacer>
-					<p:commandButton id="reset"
-						value="#{label['user_Reset']}"
-						action="#{tfIdfSaveAction.init}" 
-						styleClass="btn"
-						update=":documentRegisterForm" immediate="true" ajax="false">
-						<p:resetInput target="@form" />
-					</p:commandButton>	
-			<br></br>
+				
 		</h:form>
 	</ui:define>
 </ui:composition>
