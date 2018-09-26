@@ -8,7 +8,7 @@ import javax.faces.bean.ViewScoped;
 
 import com.database.util.DataBaseConnection;
 import com.mysql.jdbc.Connection;
-import com.tfidf.service.EigenvaluesService;
+import com.tfidf.service.UMatrixService;
 
 @ManagedBean(name = "umatrixCalculation")
 @ViewScoped
@@ -47,7 +47,7 @@ public class UMatrixByDocumentAction implements Serializable{
 	{
 	
 			Connection con = (Connection) DataBaseConnection.getConnection();
-			EigenvaluesService uservice = new EigenvaluesService();
+			UMatrixService uservice = new UMatrixService();
 			
 			umatrix = uservice.caculateUmatrix(con);
 			columncount = umatrix[0].length;

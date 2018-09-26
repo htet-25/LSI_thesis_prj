@@ -9,8 +9,8 @@ import com.tfidf.dao.DocumentDao;
 import com.tfidf.model.DocumentData;
 import com.tfidf.model.WordCountSearchData;
 
-import Jama.EigenvalueDecomposition;
 import Jama.Matrix;
+import Jama.SingularValueDecomposition;
 
 public class EigenVectorMatrixService {
 	
@@ -43,11 +43,10 @@ public class EigenVectorMatrixService {
 			
 			Matrix A = new Matrix(matrixA);
 			
-			A = A.transpose().times(A);
+            //A = A.transpose().times(A);
+            SingularValueDecomposition S = A.svd();
 			
-			EigenvalueDecomposition e = A.eig();
-			
-			Matrix V = e.getV();
+			Matrix V = S.getV();
 	
 		
 		for (int r=0; r < V.getRowDimension(); r++) {

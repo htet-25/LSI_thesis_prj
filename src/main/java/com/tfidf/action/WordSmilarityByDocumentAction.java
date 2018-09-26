@@ -7,14 +7,18 @@ import java.util.HashMap;
 import java.util.List;
 
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.FacesContext;
 
 import com.database.util.DataBaseConnection;
 import com.mysql.jdbc.Connection;
 import com.tfidf.dao.DocumentDao;
+import com.tfidf.dao.MatrixADao;
 import com.tfidf.lazymodel.LazyDocumentMatrixDataModel;
 import com.tfidf.model.DocumentMatrixData;
+import com.tfidf.model.MatrixAData;
 import com.tfidf.model.SameWordKeyValue;
 import com.tfidf.model.WordCountSearchData;
 
@@ -110,6 +114,35 @@ public class WordSmilarityByDocumentAction implements Serializable{
 			e.printStackTrace();
 		}
 		
+	}
+	
+	public String saveData()
+	{
+		MatrixADao matrixdao = new MatrixADao();
+		String res = "";
+		ArrayList<MatrixAData> matrixAlist = new ArrayList<>();
+		if(columnDocList.size()>0 && dynamicDataList.size()>0)
+		{
+			for (HashMap<String, String> dynamiccolumn : dynamicDataList) 
+			{
+				StringBuilder one_big_row = new StringBuilder();
+				MatrixAData matrixA = new MatrixAData();
+				matrixA.setWordname(dynamiccolumn.get("word"));
+				for(int i = 1 ; i<columnDocList.size() ; i++)
+				{
+					one_big_row.append(dynamiccolumn.get(columnDocList.get(i))+",");
+				}
+				matrixA.setColumndata(one_big_row.toString());
+				matrixAlist.add(matrixA);
+			}
+			if(matrixdao.insert(matrixAlist))
+			{
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Save Matrix List Successfully"));
+			}else
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "ERROR!", "Can't Save!"));
+		}
+			
+		return res;
 	}
 	
 	}

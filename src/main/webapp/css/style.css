@@ -20,7 +20,7 @@ html, body {font-family: 'Roboto', sans-serif; font-size: 11px;  margin: 0px; pa
 
 ul.ui-menuitem-link, .ui-submenu-link, .ui-corner-all, .ui-menuitem-text
 	{
-	font-size: 25;
+	font-size: 15;
 	font-style: bold;
 }
 

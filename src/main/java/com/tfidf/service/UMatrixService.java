@@ -9,11 +9,10 @@ import com.tfidf.dao.DocumentDao;
 import com.tfidf.model.DocumentData;
 import com.tfidf.model.WordCountSearchData;
 
-import Jama.EigenvalueDecomposition;
 import Jama.Matrix;
 import Jama.SingularValueDecomposition;
 
-public class EigenvaluesService {
+public class UMatrixService {
 	
 	public  double[][] caculateUmatrix(Connection con)
 	{
@@ -43,27 +42,10 @@ public class EigenvaluesService {
 			}
 			
 			Matrix A = new Matrix(matrixA);
-			
-			A = A.transpose().times(A);
-			
-			EigenvalueDecomposition e = A.eig();
 		
 			SingularValueDecomposition S = A.svd();
 			
-			Matrix V = e.getV();
-			Matrix singularMatrix = S.getS();
-			
-			for (int r=0; r < singularMatrix.getRowDimension(); r++) {
-				
-				 for (int c=0; c<singularMatrix.getColumnDimension(); c++) {
-		    	
-						String sqrt = df.format(Math.sqrt(singularMatrix.get(r, c)));
-						singularMatrix.set(r, c, Double.parseDouble((sqrt)));
-					
-		     }
-		 }
-			
-		Matrix U = new Matrix(matrixA).times(V).times(singularMatrix.inverse());
+			Matrix U = S.getU();
 		for (int r=0; r < U.getRowDimension(); r++) {
 			
 			 for (int c=0; c<U.getColumnDimension(); c++) {
@@ -74,19 +56,12 @@ public class EigenvaluesService {
 	 }
 		
 		result = U.getArray();	
-		
-		
-			
+				
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	return result;
 				
-		
 	}
-
-
-	
-	
 }

@@ -45,8 +45,7 @@ public class DocumentDao {
 				if(rs.next())
 					parentid = rs.getInt(1);
 				insertWordList(doc.getWordList(), parentid, con);
-				
-			      
+				      
 			    con.close();
 			    return true;
 			
@@ -59,10 +58,6 @@ public class DocumentDao {
 			DataBaseConnection.close(con);
 		}
 	}
-	
-
-	
-	
 	
 	public ArrayList<String> getdynamicHeaderList(Connection con) throws SQLException
 	{

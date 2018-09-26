@@ -40,28 +40,26 @@ public class SingularValueService {
 				 }
 			}
 			
-			Matrix A = new Matrix(matrixA);
-			
-			A = A.transpose().times(A);
-			
-		
-			SingularValueDecomposition S = A.svd();
-			
-			Matrix singularMatrix = S.getS();
-			
-			for (int r=0; r < singularMatrix.getRowDimension(); r++) {
+			if(matrixA.length>0)
+			{
+				Matrix A = new Matrix(matrixA);
 				
-				 for (int c=0; c<singularMatrix.getColumnDimension(); c++) {
-		    	
-					 singularMatrix .set(r, c, Double.parseDouble((df.format(singularMatrix.get(r, c)))));
+				SingularValueDecomposition S = A.svd();
+				
+				Matrix singularMatrix = S.getS();
+				
+				for (int r=0; r < singularMatrix.getRowDimension(); r++) {
 					
-		     }
-		 }
-	
-		
-		result = singularMatrix.getArray();	
-		
-		
+					 for (int c=0; c<singularMatrix.getColumnDimension(); c++) {
+			    	
+						 singularMatrix .set(r, c, Double.parseDouble((df.format(singularMatrix.get(r, c)))));
+						
+			     }
+			 }
+			
+			result = singularMatrix.getArray();	
+			}
+			
 			
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block

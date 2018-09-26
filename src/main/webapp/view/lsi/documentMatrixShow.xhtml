@@ -42,6 +42,14 @@
 						update=":wordListForm" immediate="true" ajax="false">
 							<p:resetInput target="@form" />
 		</p:commandButton>
+		<p:spacer width="5"></p:spacer>
+				<p:commandButton id="savematrixA"
+						value="Save"
+						styleClass="btn"
+						action="#{wordCountSimilarityAction.saveData}" 
+					 immediate="true" ajax="false">
+							<p:resetInput target="@form" />
+		</p:commandButton>
 		</h:form>
 	</ui:define>
 </ui:composition>
