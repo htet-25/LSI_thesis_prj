@@ -1,13 +1,20 @@
 package com.tfidf.action;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
+import javax.faces.context.FacesContext;
 
 import com.database.util.DataBaseConnection;
 import com.mysql.jdbc.Connection;
+import com.tfidf.dao.MatrixDao;
+import com.tfidf.model.MatrixAData;
+import com.tfidf.model.SVUMatrixData;
 import com.tfidf.service.SingularValueService;
 
 @ManagedBean(name = "singularValueAction")
@@ -53,6 +60,37 @@ public class SingularValueMatrixAction implements Serializable{
 			columncount = singularMatrix[0].length;
 				
 	}
+	
+	public String saveData()
+	{
+		MatrixDao matrixdao = new MatrixDao();
+		String res = "";
+		ArrayList<SVUMatrixData> singularmatrixList = new ArrayList<>();
+		if(singularMatrix.length>0)
+		{
+			for(int i=0; i<singularMatrix.length; i++)
+			{
+				StringBuilder one_big_row = new StringBuilder();
+				SVUMatrixData svumatrix = new SVUMatrixData();
+				for(int j=0; j<singularMatrix[i].length; j++)
+				{
+					one_big_row.append(singularMatrix[i][j]+",");
+				}
+				svumatrix.setColumndata(one_big_row.toString());
+				singularmatrixList.add(svumatrix);
+			}
+			
+			if(matrixdao.insert(matrixAlist))
+			{
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Save Matrix List Successfully"));
+			}else
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "ERROR!", "Can't Save!"));
+		}
+			
+		return res;
+	}
+	
+	
 	
 }
 	

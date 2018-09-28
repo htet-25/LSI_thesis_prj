@@ -15,7 +15,7 @@ import javax.faces.context.FacesContext;
 import com.database.util.DataBaseConnection;
 import com.mysql.jdbc.Connection;
 import com.tfidf.dao.DocumentDao;
-import com.tfidf.dao.MatrixADao;
+import com.tfidf.dao.MatrixDao;
 import com.tfidf.lazymodel.LazyDocumentMatrixDataModel;
 import com.tfidf.model.DocumentMatrixData;
 import com.tfidf.model.MatrixAData;
@@ -118,7 +118,7 @@ public class WordSmilarityByDocumentAction implements Serializable{
 	
 	public String saveData()
 	{
-		MatrixADao matrixdao = new MatrixADao();
+		MatrixDao matrixdao = new MatrixDao();
 		String res = "";
 		ArrayList<MatrixAData> matrixAlist = new ArrayList<>();
 		if(columnDocList.size()>0 && dynamicDataList.size()>0)
