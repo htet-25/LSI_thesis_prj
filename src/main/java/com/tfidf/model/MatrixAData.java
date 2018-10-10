@@ -6,6 +6,14 @@ public class MatrixAData {
 	String wordname;
 	String columndata;
 	ArrayList<String> columnlist;
+	String processdata;
+	
+	public String getProcessdata() {
+		return processdata;
+	}
+	public void setProcessdata(String processdata) {
+		this.processdata = processdata;
+	}
 	public String getWordname() {
 		return wordname;
 	}
@@ -30,6 +38,7 @@ public class MatrixAData {
 		this.wordname = "";
 		this.columndata = "";
 		this.columnlist = new ArrayList<>();
+		this.processdata = "";
 	}
 
 }

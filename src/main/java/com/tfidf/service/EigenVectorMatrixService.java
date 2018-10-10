@@ -5,7 +5,11 @@ import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 
+import org.springframework.context.annotation.Bean;
+
 import com.tfidf.dao.DocumentDao;
+import com.tfidf.dao.EigenValuesDao;
+import com.tfidf.dao.SVUDao;
 import com.tfidf.model.DocumentData;
 import com.tfidf.model.WordCountSearchData;
 
@@ -67,8 +71,27 @@ public class EigenVectorMatrixService {
 			e.printStackTrace();
 		}
 	return result;
-				
-		
+	}
+	
+	public void processTrainedData()
+	{
+		SVUDao vectorDao = new  SVUDao();
+		Matrix vectormatrix;
+		double[][] vmatrix = vectorDao.getSVUMatrix("V_MATRIX");
+		if(vmatrix.length>0)
+		{
+			vectormatrix = new Matrix(vmatrix);
+			vectormatrix = vectormatrix.transpose();
+			for(int column = 0; column<vectormatrix.getColumnDimension(); column++)
+	        {
+	            ArrayList<Double> threadshowlist = new ArrayList<>();
+	            for(int row = 0; row<3 ; row++)
+	            {
+	                threadshowlist.add(vectormatrix.get(row,column));
+	            }
+	            //applist.get(column).setVectorTransporseValue(threadshowlist);
+	        }
+		}
 	}
 
 

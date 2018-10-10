@@ -2,7 +2,6 @@ package com.tfidf.action;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.HashMap;
 
 import javax.annotation.PostConstruct;
 import javax.faces.application.FacesMessage;
@@ -13,7 +12,6 @@ import javax.faces.context.FacesContext;
 import com.database.util.DataBaseConnection;
 import com.mysql.jdbc.Connection;
 import com.tfidf.dao.MatrixDao;
-import com.tfidf.model.MatrixAData;
 import com.tfidf.model.SVUMatrixData;
 import com.tfidf.service.SingularValueService;
 
@@ -80,9 +78,9 @@ public class SingularValueMatrixAction implements Serializable{
 				singularmatrixList.add(svumatrix);
 			}
 			
-			if(matrixdao.insert(matrixAlist))
+			if(matrixdao.insertSVUMatrix(singularmatrixList ,"singular_matrix"))
 			{
-				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Save Matrix List Successfully"));
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Save Singular Matrix  Successfully"));
 			}else
 				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "ERROR!", "Can't Save!"));
 		}

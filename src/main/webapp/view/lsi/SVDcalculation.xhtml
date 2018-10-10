@@ -67,6 +67,14 @@
 				
 					<p:outputLabel value=" " />
 				<h:panelGroup>
+					<p:commandButton id="ProcessData"
+						value="Process"
+						styleClass="btn"
+						action="#{svdcalculation.deleteAllData}" ajax="false" />
+				</h:panelGroup>		
+				
+					<p:outputLabel value=" " />
+				<h:panelGroup>
 					<p:commandButton id="restartTrainingPhase"
 						value="Restart the Training Phase"
 						styleClass="btn"

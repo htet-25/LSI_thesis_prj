@@ -135,9 +135,9 @@ public class WordSmilarityByDocumentAction implements Serializable{
 				matrixA.setColumndata(one_big_row.toString());
 				matrixAlist.add(matrixA);
 			}
-			if(matrixdao.insert(matrixAlist))
+			if(matrixdao.insertMatrixA(matrixAlist))
 			{
-				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Save Matrix List Successfully"));
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Save Matrix A List Successfully"));
 			}else
 				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "ERROR!", "Can't Save!"));
 		}

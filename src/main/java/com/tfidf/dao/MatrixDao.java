@@ -8,6 +8,7 @@ import java.util.ArrayList;
 
 import com.database.util.DataBaseConnection;
 import com.tfidf.model.MatrixAData;
+import com.tfidf.model.SVUMatrixData;
 
 public class MatrixDao {
 	
@@ -40,7 +41,7 @@ public class MatrixDao {
 		}
 	}
 	
-	public  boolean insertSingularMatrix(ArrayList<MatrixAData> matrixAList) {
+	public  boolean insertSVUMatrix(ArrayList<SVUMatrixData> matrixList, String tablename) {
 		Connection con = null;
 		PreparedStatement ps = null;
 		String query;
@@ -48,12 +49,11 @@ public class MatrixDao {
 		try {
 			con = DataBaseConnection.getConnection();
 			
-			for (MatrixAData matrixA : matrixAList) {
-				query = " insert into MATRIXA (WORD,COLUMN_DATA) values (?,?)";
+			for (SVUMatrixData matrixA : matrixList) {
+				query = "Insert into "+tablename+"(COLUMN_DATA) values (?)";
     	        
 			    int i = 1;
 				ps = con.prepareStatement(query,Statement.RETURN_GENERATED_KEYS);
-				ps.setString(i++, matrixA.getWordname());
 				ps.setString(i++, matrixA.getColumndata());
 				ps.execute();
 			   
