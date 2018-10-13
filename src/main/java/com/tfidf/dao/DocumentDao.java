@@ -496,7 +496,7 @@ public class DocumentDao {
 			 documentData.setDescription(rs.getString("description"));
 			 documentData.setFilepath(rs.getString("filepath"));
 			 documentData.setWords(getWordListbyparenId(documentData.getId()));
-			 documentData.setWordList(getWordDataListbyparenId(id));
+			 documentData.setWordList(getWordDataListbyparenId(id,con));
 		 }
 		
 		return documentData;
@@ -551,7 +551,7 @@ public class DocumentDao {
 				 document.setDescription(rs.getString("description"));
 				 document.setAuthorName(rs.getString("author_name"));
 				 document.setFilepath(rs.getString("filepath"));
-				 document.setWordList(getWordDataListbyparenId(document.getId()));
+				 document.setWordList(getWordDataListbyparenId(document.getId(),con));
 				 resList.add(document);
 			 }
 			 
@@ -563,6 +563,42 @@ public class DocumentDao {
 			DataBaseConnection.close(con);
 		}
 			
+		return resList;
+	}
+	
+	public  ArrayList<DocumentData> getAllDatawithProcessValue(Connection con)
+	{
+
+		ArrayList<DocumentData> resList = new ArrayList<DocumentData>();
+		DocumentData document;
+		String query = "Select* from DOCUMENT ";
+		
+		
+		try {
+			con = DataBaseConnection.getConnection();
+			Statement st = con.createStatement();
+			 ResultSet rs = st.executeQuery(query);
+			 ProcessValueDao processvalueDao = new ProcessValueDao();
+			 
+			 while(rs.next())
+			 {
+				 document = new DocumentData();
+				 document.setName(rs.getString("document_name"));
+				 document.setCode(rs.getString("doc_code"));
+				 document.setId(rs.getInt("document_id"));
+				 document.setDescription(rs.getString("description"));
+				 document.setAuthorName(rs.getString("author_name"));
+				 document.setFilepath(rs.getString("filepath"));
+				 document.setWordList(getWordDataListbyparenId(document.getId(),con));
+				 document.setProcessValuelsit(processvalueDao.getAllData(document.getId(),con));
+				 resList.add(document);
+			 }
+			 
+			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		return resList;
 	}
 	
@@ -594,10 +630,9 @@ public class DocumentDao {
 		return res;
 	}
 	
-	public ArrayList<WordData> getWordDataListbyparenId(int parentid) throws SQLException
+	public ArrayList<WordData> getWordDataListbyparenId(int parentid , Connection con) throws SQLException
 	{
 		ArrayList<WordData> wordList = new ArrayList<WordData>();
-		Connection con = null;
 		String query = "Select * from WORD_LIST where DOC_PARENT_ID = "+parentid;
 		con = DataBaseConnection.getConnection();
 		Statement st = con.createStatement();

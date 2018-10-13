@@ -98,7 +98,7 @@ public class DocumentSimilarityTitleAction implements Serializable
 	
 			document.setWords(extractService.extractWordsForTitle(documentTitle));
 			document.setWords(extractService.removeStopWords(document.getWords()));
-	
+			
 		
 			return "documentSimilarityResult" ;
 	}

@@ -36,8 +36,16 @@ public class DocumentData{
 		String code;
 		String filepath;
 		String description;
-		double processvalue;
+		ArrayList<ProcessValue>processValuelsit;
 		
+
+		public ArrayList<ProcessValue> getProcessValuelsit() {
+			return processValuelsit;
+		}
+
+		public void setProcessValuelsit(ArrayList<ProcessValue> processValuelsit) {
+			this.processValuelsit = processValuelsit;
+		}
 
 		public String getFilepath() {
 			return filepath;
@@ -75,18 +83,10 @@ public class DocumentData{
 		this.wordList = new ArrayList<WordData>();
 		this.description = "";
 		this.filepath = "";
-		this.processvalue = 0;
+		this.processValuelsit = new ArrayList<>();
 	}
 
-	public double getProcessvalue() {
-		return processvalue;
-	}
-
-	public void setProcessvalue(double processvalue) {
-		this.processvalue = processvalue;
-	}
-
-	public int getId() {
+		public int getId() {
 		return id;
 	}
 

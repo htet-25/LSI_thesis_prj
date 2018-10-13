@@ -12,10 +12,9 @@ import com.tfidf.model.ProcessValue;
 
 public class ProcessValueDao {
 	
-	public  boolean insertprocessList(ArrayList<ProcessValue> processvaluelsit, int parentid) 
+	public  boolean insertprocessList(ArrayList<ProcessValue> processvaluelsit, int parentid,Connection con) 
 	{
 		String query = "";
-		Connection con = null;
 		try {
 		con = DataBaseConnection.getConnection();
 		PreparedStatement ps = null;
@@ -32,18 +31,15 @@ public class ProcessValueDao {
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
-		}finally {
-			DataBaseConnection.close(con);
 		}
 		return true;
 	}
 	
 	
-	public  ArrayList<ProcessValue> getAllData(int parentid)
+	public  ArrayList<ProcessValue> getAllData(int parentid, Connection con)
 	{
 
 		ArrayList<ProcessValue> resList = new ArrayList<ProcessValue>();
-		Connection con = null;
 		ProcessValue processvalue;
 		String query = "Select * from PROCESS_VALUE where parent_id"+parentid;
 		
@@ -66,8 +62,6 @@ public class ProcessValueDao {
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
-		}finally {
-			DataBaseConnection.close(con);
 		}
 			
 		return resList;
