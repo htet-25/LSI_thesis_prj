@@ -6,18 +6,15 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
-import com.database.util.DataBaseConnection;
 import com.tfidf.model.MatrixData;
 
 public class SVUDao {
 	
-	public double[][] getSVUMatrix(String tablename)
+	public double[][] getSVUMatrix(String tablename,Connection con)
 	{
 		double[][] res = null;
-		Connection con = null;
 		String query = "Select * from "+tablename;
 		try {
-				con = DataBaseConnection.getConnection();
 				Statement st = con.createStatement();
 				 ResultSet rs = st.executeQuery(query);
 				 String row = "";
@@ -64,9 +61,7 @@ public class SVUDao {
 			} catch (SQLException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
-			}finally {
-				DataBaseConnection.close(con);
-			}	 
+			} 
 		
 		
 		return res;

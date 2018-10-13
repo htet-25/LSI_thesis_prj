@@ -528,11 +528,10 @@ public class DocumentDao {
 		return wordList;
 	}
 	
-	public  ArrayList<DocumentData> getAllData()
+	public  ArrayList<DocumentData> getAllData(Connection con)
 	{
 
 		ArrayList<DocumentData> resList = new ArrayList<DocumentData>();
-		Connection con = null;
 		DocumentData document;
 		String query = "Select* from DOCUMENT ";
 		
@@ -559,8 +558,6 @@ public class DocumentDao {
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
-		}finally {
-			DataBaseConnection.close(con);
 		}
 			
 		return resList;

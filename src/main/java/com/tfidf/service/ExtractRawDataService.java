@@ -276,7 +276,7 @@ public class ExtractRawDataService {
 		docList = docDao.getDocumentList(con);
 		{
 			for (DocumentData documentData : docList) 
-			documentData.setWordList(docDao.getWordDataListbyparenId(documentData.getId()));
+			documentData.setWordList(docDao.getWordDataListbyparenId(documentData.getId(),con));
 		}
 		return docList;
 	}

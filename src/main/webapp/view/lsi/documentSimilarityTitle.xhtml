@@ -25,25 +25,11 @@
 				<p:message for="title" />
 				</h:panelGroup>
 				
-				<!-- <p:outputLabel value="Number of Documents"
-					styleClass="required" />
-				<h:panelGroup>
-					<p:selectOneMenu id="count" label="Comparison of Documents" required="true"
-						styleClass="selectBox-width-26"
-						value="#{documentSimilarityTitleAction.docComparisonCount}">
-						<f:selectItem itemLabel="Select Document Count" itemValue="" noSelectionOption="true"/>
-						<f:selectItems value="#{documentSimilarityTitleAction.documentCountList}"
-							var="docCount" itemLabel="#{docCount.label}"
-							itemValue="#{docCount.value}" />
-					</p:selectOneMenu>
-					<p:message for="count" />
-				</h:panelGroup> -->
-				
 				<p:outputLabel value="Threshold Value"
 					styleClass="required" />
 				<h:panelGroup>
 					<p:inputNumber id="thvalue" label="Threshold Value" maxlength="50"
-						styleClass="width-30"
+						styleClass="width-30" required="true"
 						value="#{documentSimilarityTitleAction.threadingValue}">		
 					</p:inputNumber>
 					<p:message for="thvalue" />
@@ -58,7 +44,7 @@
 						action="#{documentSimilarityTitleAction.calculateSimilarity}" ajax="false" />
 					<p:spacer width="5"></p:spacer>
 					<p:commandButton id="reset"
-						value="#{label['user_Reset']}"
+						value="Reset"
 						action="#{documentSimilarityTitleAction.init}" 
 						styleClass="btn"
 						update="documentSimilarityTitleForm" immediate="true" ajax="false">

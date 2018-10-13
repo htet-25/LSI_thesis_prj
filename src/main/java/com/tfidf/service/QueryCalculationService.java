@@ -23,14 +23,16 @@ public class QueryCalculationService {
 	{
 		ArrayList<ComparisonPaperData> reslist = new ArrayList<>();
 		ArrayList<String>distinctWordlist = new ArrayList<>();
+		ArrayList<DocumentData> doclist = new ArrayList<>();
 		DocumentDao documentDao = new DocumentDao();
 		Connection con = DataBaseConnection.getConnection();
 		
 		double [][] res;
 		try {
+			doclist = documentDao.getAllDatawithProcessValue(con);
 			SVUDao svudao = new SVUDao();
-			Matrix U = new Matrix(svudao.getSVUMatrix("U_MATRIX"));
-			Matrix S = new Matrix(svudao.getSVUMatrix("SINGULAR_MATRIX"));
+			Matrix U = new Matrix(svudao.getSVUMatrix("U_MATRIX",con));
+			Matrix S = new Matrix(svudao.getSVUMatrix("SINGULAR_MATRIX",con));
 			S = S.inverse();
 			distinctWordlist = documentDao.getDistinctWordList(new WordCountSearchData(), con);
 			res = new double[distinctWordlist.size()][1];
@@ -52,7 +54,7 @@ public class QueryCalculationService {
 				Matrix q = new Matrix(res);
 				 q = q.transpose().times(U);
                  q = q.times(S);
-                 reslist = getSimilarityResult(document, threadshowvalue);
+                 reslist = calculateSamilarity(q , doclist);
 			}
 			
 		} catch (SQLException e) {

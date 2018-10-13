@@ -5,6 +5,7 @@ import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 
+import com.database.util.DataBaseConnection;
 import com.tfidf.dao.DocumentDao;
 import com.tfidf.dao.ProcessValueDao;
 import com.tfidf.dao.SVUDao;
@@ -79,8 +80,9 @@ public class EigenVectorMatrixService {
 		ProcessValueDao processValueDao = new ProcessValueDao();
 		Matrix vectormatrix;
 		ArrayList<DocumentData> doclist = new ArrayList<>();
-		doclist = docDao.getAllData();
-		double[][] vmatrix = vectorDao.getSVUMatrix("V_MATRIX");
+		Connection con = DataBaseConnection.getConnection();
+		doclist = docDao.getAllData(con);
+		double[][] vmatrix = vectorDao.getSVUMatrix("V_MATRIX",con);
 		if(vmatrix.length>0)
 		{
 			vectormatrix = new Matrix(vmatrix);
@@ -95,7 +97,7 @@ public class EigenVectorMatrixService {
 	            	processvalue.setProcess_value(vectormatrix.get(row,column));
 	            	processValueList.add(processvalue);
 	            }
-	           processValueDao.insertprocessList(processValueList, doclist.get(column).getId());
+	           processValueDao.insertprocessList(processValueList, doclist.get(column).getId(),con);
 	        }
 			flag = true;
 		}

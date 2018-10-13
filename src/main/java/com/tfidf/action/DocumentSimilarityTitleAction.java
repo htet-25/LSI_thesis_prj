@@ -9,9 +9,11 @@ import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
 
+import com.tfidf.model.ComparisonPaperData;
 import com.tfidf.model.DocumentData;
 import com.tfidf.model.SetupData;
 import com.tfidf.service.ExtractRawDataService;
+import com.tfidf.service.QueryCalculationService;
 
 @ManagedBean(name = "documentSimilarityTitleAction")
 @ViewScoped
@@ -25,6 +27,7 @@ public class DocumentSimilarityTitleAction implements Serializable
 	List<SetupData>documentCountList;
 	int docComparisonCount;
 	String documentTitle;
+	int threadingValue;
 	
 	public String getDocumentTitle() {
 		return documentTitle;
@@ -52,17 +55,23 @@ public class DocumentSimilarityTitleAction implements Serializable
 
 
 
-	public double getThreadingValue() {
+	
+
+	public int getThreadingValue() {
 		return threadingValue;
 	}
 
-	public void setThreadingValue(double threadingValue) {
+	public void setThreadingValue(int threadingValue) {
 		this.threadingValue = threadingValue;
 	}
 
+
+
+
+
 	DocumentData document;
 	
-	double threadingValue;
+	
 	ExtractRawDataService extractService;
 
 	
@@ -98,8 +107,10 @@ public class DocumentSimilarityTitleAction implements Serializable
 	
 			document.setWords(extractService.extractWordsForTitle(documentTitle));
 			document.setWords(extractService.removeStopWords(document.getWords()));
-			
-		
+			ArrayList<ComparisonPaperData> compareRatingList = new ArrayList<ComparisonPaperData>();
+			QueryCalculationService calculationservice = new QueryCalculationService();
+			compareRatingList = calculationservice.getSimilarityResult(document, threadingValue);
+			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("documentSimilarityRanking", compareRatingList);
 			return "documentSimilarityResult" ;
 	}
 	
@@ -131,6 +142,8 @@ public class DocumentSimilarityTitleAction implements Serializable
 	{
 		ArrayList<String> wordList = new ArrayList<String>();
 		wordList = extractService.extractWords(filePath);
+		
+		
 		return wordList;
 	}
 	

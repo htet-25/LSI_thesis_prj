@@ -41,7 +41,7 @@ public class ProcessValueDao {
 
 		ArrayList<ProcessValue> resList = new ArrayList<ProcessValue>();
 		ProcessValue processvalue;
-		String query = "Select * from PROCESS_VALUE where parent_id"+parentid;
+		String query = "Select * from PROCESS_VALUE where parent_id="+parentid;
 		
 		
 		try {
