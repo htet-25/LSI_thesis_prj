@@ -16,11 +16,7 @@
 <factory>
 		<exception-handler-factory>org.omnifaces.exceptionhandler.FullAjaxExceptionHandlerFactory</exception-handler-factory>
 	</factory>
-<!-- <managed-bean>
-	<managed-bean-name>userInfo</managed-bean-name>
-	<managed-bean-class>com.stc.model.user.UserInfo</managed-bean-class>
-	<managed-bean-scope>session</managed-bean-scope>
-</managed-bean> -->
+
 	<navigation-rule>
 	
 	
@@ -64,10 +60,10 @@
 			<navigation-case>
 				<from-outcome>singularmatrixShow</from-outcome>
 				<to-view-id>/view/lsi/documentSingularMatrix.xhtml</to-view-id>
-				<redirect />
+				<redirect/>
 			</navigation-case>
-			<navigation-case>
 			
+			<navigation-case>
 			<from-outcome>eigenvalueMatrixShow</from-outcome>
 				<to-view-id>/view/lsi/documentEigenValueMatrix.xhtml</to-view-id>
 				<redirect />

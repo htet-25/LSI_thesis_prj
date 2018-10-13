@@ -1,0 +1,92 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/view/common/standardLayout.xhtml">
+	<ui:define name="content">
+		<h:form id="SVDcalculation" enctype="multipart/form-data">
+			<h1>
+				<h:outputText  value="SVD Calculation" />
+			</h1>
+			 <p:messages globalOnly="true" showDetail="true" showSummary="true" autoUpdate="true" closable="true" />
+			<p:separator styleClass="color:#006ECC"></p:separator>
+			<br></br>
+			<p:panelGrid id="basicInformationGrid" columns="2"
+				columnClasses="width-20, width-80" layout="grid">
+
+				<p:outputLabel value="To view all documents information"/>
+				<h:panelGroup>
+					<p:commandButton id="viewdocuments"
+						value="View All Document"
+						styleClass="btn"
+						action="#{svdcalculation.viewallDocument}" ajax="false" />
+				</h:panelGroup>
+
+				<p:outputLabel value="To convert document to matrix format" />
+				<h:panelGroup>
+					<p:commandButton id="matrixformation"
+						value="Matrix Formation"
+						styleClass="btn"
+						action="#{svdcalculation.showMatrix}" ajax="false" />
+				</h:panelGroup>							
+
+				<p:outputLabel value="Singular Value(Concept Matrix S)" />
+				<h:panelGroup>
+					<p:commandButton id="SingularValueMatrix"
+						value="Calculate S"
+						styleClass="btn"
+						action="#{svdcalculation.showSingularValue}" ajax="false" disabled="#{svdcalculation.sbut}"  >
+					<f:setPropertyActionListener value="#{false}" target="#{svdcalculation.sbut}"/>   
+						</p:commandButton>
+				</h:panelGroup>	
+
+				<p:outputLabel value="Eigenvector(Document Concept Matrix V)" />
+				<h:panelGroup>
+					<p:commandButton id="EigenValueMatrix"
+						value="Calculate V"
+						styleClass="btn"
+						action="#{svdcalculation.showEigenValueMatrix}" ajax="false" disabled="#{svdcalculation.vbut}" >
+					<f:setPropertyActionListener value="#{false}" target="#{svdcalculation.vbut}"/>   
+						
+						</p:commandButton>
+				</h:panelGroup>	
+
+				
+				<p:outputLabel value="Term Concept Matrix(U)" />
+				<h:panelGroup>
+					<p:commandButton id="uMatrix"
+						value="Calculate U"
+						styleClass="btn"
+						action="#{svdcalculation.calculateUMatrix}" ajax="false" disabled="#{svdcalculation.ubut}" >
+						<f:setPropertyActionListener value="#{false}" target="#{svdcalculation.ubut}"/>
+						</p:commandButton>
+				</h:panelGroup>	
+				
+				<h:panelGroup>
+				<p:inputNumber id="threadshowValue"  label="Threadshow Value" required="true"
+			    value="#{svdcalculation.tvalue}"/>						
+				<p:watermark for="threadshowValue" value="Enter Threadshow Value" id="watermark" />
+				</h:panelGroup>
+				<h:panelGroup>
+					<p:commandButton id="ProcessData"
+						value="Process"
+						styleClass="btn"
+						action="#{svdcalculation.processData}" ajax="false" />
+				</h:panelGroup>		
+				
+					<p:outputLabel value=" " />
+				<h:panelGroup>
+					<p:commandButton id="restartTrainingPhase"
+						value="Restart the Training Phase"
+						styleClass="btn"
+						action="#{svdcalculation.deleteAllData}" ajax="false" />
+				</h:panelGroup>					
+																
+			</p:panelGrid>
+				
+		</h:form>
+	</ui:define>
+</ui:composition>

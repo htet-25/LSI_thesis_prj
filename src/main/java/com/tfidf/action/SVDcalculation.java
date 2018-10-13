@@ -6,11 +6,12 @@ import java.sql.SQLException;
 import javax.annotation.PostConstruct;
 import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
-import javax.faces.bean.ViewScoped;
+import javax.faces.view.ViewScoped;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpSession;
 
 import com.tfidf.dao.DocumentDao;
+import com.tfidf.service.EigenVectorMatrixService;
 
 @ManagedBean(name = "svdcalculation")
 @ViewScoped
@@ -25,7 +26,24 @@ public class SVDcalculation implements Serializable{
 	boolean ubut;
 	boolean vbut;
 	String previousbut;
+	int tvalue;
 	
+	
+
+
+
+	public int getTvalue() {
+		return tvalue;
+	}
+
+
+
+	public void setTvalue(int tvalue) {
+		this.tvalue = tvalue;
+	}
+
+
+
 	@PostConstruct
 	public void init()
 	{
@@ -154,9 +172,23 @@ public class SVDcalculation implements Serializable{
 			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "INFO!", "Can't Delete."));
 			return null;
 		}
-		
-		
-		
+			
+	}
+	
+	public String processData()
+	{
+		EigenVectorMatrixService vectorMatrixService = new EigenVectorMatrixService();
+		if(vectorMatrixService.processTrainedData(tvalue))
+		{
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Process Data Successfully."));
+			return null;
+		}else
+		{
+			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ERROR!", "Can't Process Data!"));
+			return null;
+		}
+			
+			
 	}
 	
 

@@ -556,7 +556,6 @@ public class DocumentDao {
 			 }
 			 
 			
-			
 		} catch (SQLException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -734,6 +733,12 @@ public class DocumentDao {
 		PreparedStatement ps = null;
 		querydocument = "Truncate table DOCUMENT";
 		queryword = "Truncate table WORD_LIST";
+		String querymatrixA = "Truncate table MATRIXA";
+		String queryVmartix = "Truncate table V_MATRIX";
+		String querySingularMatrix = "Truncate table SINGULAR_MATRIX";
+		String queryMatrixu = "Truncate table U_MATRIX";
+		String queryProcessValue = "Truncate table PROCESS_VALUE";
+		
 					
 		ps = con.prepareStatement(querydocument);
 							
@@ -741,6 +746,24 @@ public class DocumentDao {
 		
 		ps = con.prepareStatement(queryword);
 		ps.execute();
+		
+		ps = con.prepareStatement(querymatrixA);
+		ps.execute();
+		
+		ps = con.prepareStatement(queryVmartix);
+		ps.execute();
+		
+		ps = con.prepareStatement(querySingularMatrix);
+		ps.execute();
+		
+		ps = con.prepareStatement(queryMatrixu);
+		ps.execute();
+		
+		ps = con.prepareStatement(queryProcessValue);
+		ps.execute();
+		
+		
+		
 		
 		return true;
 	}

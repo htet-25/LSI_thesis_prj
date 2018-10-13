@@ -5,12 +5,11 @@ import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 
-import org.springframework.context.annotation.Bean;
-
 import com.tfidf.dao.DocumentDao;
-import com.tfidf.dao.EigenValuesDao;
+import com.tfidf.dao.ProcessValueDao;
 import com.tfidf.dao.SVUDao;
 import com.tfidf.model.DocumentData;
+import com.tfidf.model.ProcessValue;
 import com.tfidf.model.WordCountSearchData;
 
 import Jama.Matrix;
@@ -36,8 +35,7 @@ public class EigenVectorMatrixService {
 			{			
 				for (int r=0; r < matrixA.length; r++) {
 					
-						 for (int c=0; c<matrixA[r].length; c++) {
-				    	
+						 for (int c=0; c<matrixA[r].length; c++) {				    	
 								int count = docDao.getsimilarWordCountbyDocument(docHeaderList.get(c).getId() , distinctWordList.get(r),con);
 								 matrixA[r][c] = count;
 							
@@ -73,10 +71,15 @@ public class EigenVectorMatrixService {
 	return result;
 	}
 	
-	public void processTrainedData()
+	public boolean processTrainedData(int threashowValue)
 	{
+		boolean flag = false;
 		SVUDao vectorDao = new  SVUDao();
+		DocumentDao docDao = new DocumentDao();
+		ProcessValueDao processValueDao = new ProcessValueDao();
 		Matrix vectormatrix;
+		ArrayList<DocumentData> doclist = new ArrayList<>();
+		doclist = docDao.getAllData();
 		double[][] vmatrix = vectorDao.getSVUMatrix("V_MATRIX");
 		if(vmatrix.length>0)
 		{
@@ -84,17 +87,19 @@ public class EigenVectorMatrixService {
 			vectormatrix = vectormatrix.transpose();
 			for(int column = 0; column<vectormatrix.getColumnDimension(); column++)
 	        {
-	            ArrayList<Double> threadshowlist = new ArrayList<>();
-	            for(int row = 0; row<3 ; row++)
+            	processValueDao = new ProcessValueDao();
+            	ArrayList<ProcessValue> processValueList = new ArrayList<>();
+			for(int row = 0; row<threashowValue ; row++)
 	            {
-	                threadshowlist.add(vectormatrix.get(row,column));
+	            	ProcessValue processvalue = new ProcessValue();
+	            	processvalue.setProcess_value(vectormatrix.get(row,column));
+	            	processValueList.add(processvalue);
 	            }
-	            //applist.get(column).setVectorTransporseValue(threadshowlist);
+	           processValueDao.insertprocessList(processValueList, doclist.get(column).getId());
 	        }
+			flag = true;
 		}
+		
+		return flag;
 	}
-
-
-	
-	
 }

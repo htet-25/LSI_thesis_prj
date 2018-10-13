@@ -65,12 +65,16 @@
 						</p:commandButton>
 				</h:panelGroup>	
 				
-					<p:outputLabel value=" " />
+				<h:panelGroup>
+				<p:inputNumber id="threadshowValue"  label="Threadshow Value" required="true"
+			    value="#{svdcalculation.tvalue}"/>						
+				<p:watermark for="threadshowValue" value="Enter Threadshow Value" id="watermark" />
+				</h:panelGroup>
 				<h:panelGroup>
 					<p:commandButton id="ProcessData"
 						value="Process"
 						styleClass="btn"
-						action="#{svdcalculation.deleteAllData}" ajax="false" />
+						action="#{svdcalculation.processData}" ajax="false" />
 				</h:panelGroup>		
 				
 					<p:outputLabel value=" " />

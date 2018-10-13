@@ -1,0 +1,52 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:c="http://java.sun.com/jstl/core"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:fn="http://java.sun.com/jsp/jstl/functions"
+	template="/view/common/standardLayout.xhtml">
+	<ui:define name="content">
+		<h:form id="singularValueForm">
+			<h1>
+				<h:outputText value="Singular Values by Matrix View"  />
+			</h1>
+			 <p:messages globalOnly="true" showDetail="true" showSummary="true" autoUpdate="true" closable="true" />
+			<p:separator styleClass="color:#006ECC"></p:separator>
+			<br></br>
+			
+	 <div class="ui-grid">
+			<div class="ui-grid-row">
+					
+			
+			</div>			
+			</div>
+				<p:scrollPanel style="width:500px;height:450px">
+			 <h:panelGrid columns="#{singularValueAction.columncount}" cellpadding="7"  >
+       		  <c:forEach var="row" items="#{singularValueAction.singularMatrix}">
+
+            		<c:forEach var="value" items="#{row}">
+            		
+                	<h:outputLabel  value="#{value}"></h:outputLabel>
+                	
+                    </c:forEach>
+        	  </c:forEach>
+    		</h:panelGrid>
+			
+			</p:scrollPanel>
+		<p:commandButton id="back"
+						value="Back"
+						action="SVDcalculation" 
+						styleClass="btn"
+						update=":wordListForm" immediate="true" ajax="false">
+							<p:resetInput target="@form" />
+		</p:commandButton>
+			<p:spacer width="5"></p:spacer>
+				<p:commandButton id="saveSingularMatrix"
+						value="Save"
+						styleClass="btn"
+						action="#{singularValueAction.saveData}" 
+					 immediate="true" ajax="false"/>
+		</h:form>
+	</ui:define>
+</ui:composition>

@@ -1,10 +1,10 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>com.stc</groupId>
-  <artifactId>stcEdu</artifactId>
+  <groupId>com.lsi</groupId>
+  <artifactId>lsi</artifactId>
   <version>0.0.1-SNAPSHOT</version>
   <packaging>war</packaging>
-   <name>stcEdu Maven Webapp</name>
+   <name>lsi Maven Webapp</name>
   <url>http://maven.apache.org</url>
    <repositories>
 	<repository>
@@ -323,6 +323,12 @@
     <artifactId>poi</artifactId>
     <version>3.7</version>
 </dependency>
+<dependency>
+    <groupId>gov.nist.math</groupId>
+    <artifactId>jama</artifactId>
+    <version>1.0.3</version>
+</dependency>
+
 
 <dependency>
     <groupId>org.mariadb.jdbc</groupId>
@@ -333,7 +339,7 @@
 	</dependencies>
   
  	<build>
-		<finalName>stcEdu</finalName>
+		<finalName>lsi</finalName>
 		<plugins>
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>
