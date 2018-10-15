@@ -1,5 +1,6 @@
 package com.tfidf.action;
 
+import java.io.FileNotFoundException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -102,7 +103,7 @@ public class DocumentSimilarityTitleAction implements Serializable
 		extractService = new ExtractRawDataService();
 	}
 	
-	public String calculateSimilarity()
+	public String calculateSimilarity() throws FileNotFoundException
 	{
 	
 			document.setWords(extractService.extractWordsForTitle(documentTitle));

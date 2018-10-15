@@ -1,13 +1,22 @@
 package com.tfidf.service;
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Date;
+
+import javax.faces.context.FacesContext;
+
+import org.primefaces.model.DefaultStreamedContent;
 
 import com.database.util.ComperatorClass;
 import com.database.util.DataBaseConnection;
+
 import com.tfidf.dao.DocumentDao;
 import com.tfidf.dao.SVUDao;
 import com.tfidf.model.ComparisonPaperData;
@@ -19,7 +28,7 @@ import Jama.Matrix;
 public class QueryCalculationService {
     static DecimalFormat df = new DecimalFormat("#.0000");
 	
-	public ArrayList<ComparisonPaperData> getSimilarityResult(DocumentData document,int threadshowvalue)
+	public ArrayList<ComparisonPaperData> getSimilarityResult(DocumentData document,int threadshowvalue) throws FileNotFoundException
 	{
 		ArrayList<ComparisonPaperData> reslist = new ArrayList<>();
 		ArrayList<String>distinctWordlist = new ArrayList<>();
@@ -31,13 +40,16 @@ public class QueryCalculationService {
 		try {
 			doclist = documentDao.getAllDatawithProcessValue(con);
 			SVUDao svudao = new SVUDao();
-			Matrix U = new Matrix(svudao.getSVUMatrix("U_MATRIX",con));
+			Matrix U = new Matrix(svudao.getSVUMatrixWithconstCount("U_MATRIX",con,threadshowvalue));
 			Matrix S = new Matrix(svudao.getSVUMatrix("SINGULAR_MATRIX",con));
 			S = S.inverse();
+			S = getdatabyConst(S, threadshowvalue);
 			distinctWordlist = documentDao.getDistinctWordList(new WordCountSearchData(), con);
 			res = new double[distinctWordlist.size()][1];
+			
 			for(int i=0; i<distinctWordlist.size(); i++)
 			{
+				int count = 0;
 				for(int j=0; j<document.getWords().size(); j++)
 				{
 					if(distinctWordlist.get(i).equalsIgnoreCase(document.getWords().get(j)))
@@ -67,8 +79,26 @@ public class QueryCalculationService {
 		return reslist;
 	}
 	
+	public Matrix getdatabyConst(Matrix m,int constcount)
+	{
+		Matrix res = new Matrix(m.getRowDimension(),constcount);
+		for(int i = 0; i<m.getRowDimension(); i++)
+		{
+			for(int j=0; j<constcount; j++)
+			{
+				res.set(i, j, m.get(i, j));
+			}
+		}
+		 return res;
+	}
+	 	
+	protected static String getSystemPath() {
+		String systemPath = FacesContext.getCurrentInstance().getExternalContext().getRealPath("/");
+		return systemPath;
+	}
+
 	
-	public static ArrayList<ComparisonPaperData> calculateSamilarity(Matrix query, ArrayList<DocumentData> doculist)
+	public static ArrayList<ComparisonPaperData> calculateSamilarity(Matrix query, ArrayList<DocumentData> doculist) throws FileNotFoundException
     {
        
         double totalnumerator = 0;
@@ -79,6 +109,7 @@ public class QueryCalculationService {
         double tqcosinesquareroot = 0;
         String finalresult = "";
         ArrayList<ComparisonPaperData> rankinlist = new ArrayList<>();
+    	String fileName = getSystemPath()+"/document/";
 
 
         for(int j = 0; j<query.getColumnDimension(); j++)
@@ -89,6 +120,8 @@ public class QueryCalculationService {
 
         for (DocumentData app:doculist)
         {
+        	InputStream stream;
+			stream = new FileInputStream(fileName+app.getFilepath());
             ComparisonPaperData rank = new ComparisonPaperData();
             totalnumerator = 0;
             totalsquare = 0;
@@ -103,8 +136,9 @@ public class QueryCalculationService {
             tcosinesquareroot = Math.sqrt(totalsquare);
             tcosinesquareroot = tcosinesquareroot * tqcosinesquareroot;
             totalsquare = totalsquare + qsquare;
-            similarity = Double.valueOf(df.format(totalnumerator/(totalsquare-totalnumerator)));
+            similarity = Double.valueOf(df.format(totalnumerator/tcosinesquareroot));
             rank.setLabel(app.getCode()+" "+ app.getDescription());
+			rank.setDownLoadFile( new DefaultStreamedContent(stream, "pdf", new Date().toString()+app.getFilepath()));
            // rank.setSimilarityValue(similarity);
             rank.setSimilarityValue(Double.valueOf(df.format(totalnumerator/tcosinesquareroot)));
             rankinlist.add(rank);

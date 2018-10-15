@@ -5,6 +5,7 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -178,13 +179,24 @@ public class ExtractRawDataService {
 	public  ArrayList<String> removeStopWords(ArrayList<String> wordsList)
 	{		
 		
-				for (int j = 0; j < DocumentData.stopWordsList.length; j++)
-				{
-					if (wordsList.contains(DocumentData.stopWordsList[j])) 
+//				for (int j = 0; j < DocumentData.stopWordsList.length; j++)
+//				{
+//					if(DocumentData.stopWordsList[j].equals("a"))
+//					if (wordsList.contains(DocumentData.stopWordsList[j])) 
+//					{
+//							wordsList.remove(DocumentData.stopWordsList[j]);
+//					}
+//				}
+		List<String> stopwordlist = Arrays.asList(DocumentData.stopWordsList);
+		for(int j = 0; j < wordsList.size(); j++)
+		{
+			//if(wordsList.get(j).equals("a"))
+			if(stopwordlist.contains(wordsList.get(j)))
 					{
-							wordsList.remove(DocumentData.stopWordsList[j]);
+						wordsList.remove(j);
+						j--;
 					}
-				}
+		}
 		
 		
 		return wordsList;

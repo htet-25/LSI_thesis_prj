@@ -136,13 +136,13 @@ public class DocumentDao {
 	public int getsimilarWordCountbyDocument(int parentid,String wordname,Connection con) throws SQLException
 	{
 		int res = 0 ;
-		String query = "Select count(word_name) as wordCount from WORD_LIST where doc_parent_id="+parentid+" and word_name like '"+wordname+"'";
+		String query = "Select WORD_COUNT from WORD_LIST where doc_parent_id="+parentid+" and word_name like '"+wordname+"'";
 		Statement st = con.createStatement();
 		 ResultSet rs = st.executeQuery(query);
 		 
 		while(rs.next())
 		{
-			res = rs.getInt("wordCount");
+			res = rs.getInt("WORD_COUNT");
 		}
 		 
 		return res;
