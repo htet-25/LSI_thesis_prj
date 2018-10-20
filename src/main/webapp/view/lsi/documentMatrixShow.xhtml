@@ -27,14 +27,15 @@
 			
 			</div>			
 			</div>
-				<p:scrollPanel style="width:900px;height:450px">
-			<p:dataTable id="table" value="#{wordCountSimilarityAction.dynamicDataList}" var="wordCount"
+			
+
+			<p:dataTable id="table" scrollWidth="70%" scrollHeight="350" scrollable="true" value="#{wordCountSimilarityAction.dynamicDataList}" var="wordCount"
 			paginatorTemplate="{CurrentPageReport}  {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"  >
-                            <p:columns value="#{wordCountSimilarityAction.columnDocList}" var="id" headerText="#{id}">
+                            <p:columns width="100" value="#{wordCountSimilarityAction.columnDocList}" var="id" headerText="#{id}">
                                       #{wordCount.get(id)}
                             </p:columns>
 			</p:dataTable>
-			</p:scrollPanel>
+
 		<p:commandButton id="back"
 						value="Back"
 						action="SVDcalculation" 

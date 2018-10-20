@@ -33,6 +33,7 @@ public class ExtractRawDataService {
 	public  ArrayList<String> extractWords(String path)
 	{
 		ArrayList<String> res = new ArrayList<String>();
+	    ArrayList<String> cleanlist = new ArrayList<>();
 		
 		
 		PdfReader reader;
@@ -47,30 +48,49 @@ public class ExtractRawDataService {
 			      // only page number 2 will be included
 			     myLine += PdfTextExtractor.getTextFromPage(reader, i);    
 			    }
-			    String regex = "[-+.^:,?()\"\'@!]";
+			    String regex = "[0-9][-+.^:,?()\"\'@!]";
 			    
 			    if(!myLine.equals(""))
-			    {			   
+			    {		
+			    	myLine = myLine.toLowerCase();
 			    	 Pattern pattern = Pattern.compile(regex);
 			    	    Matcher matcher = pattern.matcher(myLine);
 			    	    myLine = matcher.replaceAll("");
-			    	    
 			    	res = getPorterStemmer(tokenizeWithSpace(myLine));
+			    	
+			    	  String regex1 = "[\\-\\+\\.\\^:,]";
+					    String regex2 = "[^\\w\\s]";
+					    
+					    if(res.size()>0)
+					    {
+					    	
+					    	for (String word : res) 
+					    	{
+					    		if(word.length()>1)
+					    		{
+					    			word = word.replaceAll(regex1, "");
+									word = word.replaceAll(regex2, "");
+									cleanlist.add(word);
+					    		}
+								
+							}
+					    }
 			    }
-			    return res;
+					    
+			    return cleanlist;
 			    
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	  
-	     return res;
+	     return cleanlist;
 	}
 	
 	public  ArrayList<String> extractWordsWithString(String myLine)
 	{
 		ArrayList<String> res = new ArrayList<String>();
-		String regex = "[-+.^:,?()\"\'@]";
+		String regex = "[0-9][-+.^:,?()\"\'@]";
 				    
 			    if(!myLine.equals(""))
 			    {			   
@@ -79,6 +99,7 @@ public class ExtractRawDataService {
 			    	    myLine = matcher.replaceAll("");
 			    	    
 			    	res = getPorterStemmer(tokenizeWithSpace(myLine));
+			    	
 			    }
 			    return res;
 
@@ -87,20 +108,39 @@ public class ExtractRawDataService {
 	public  ArrayList<String> extractWordsForTitle(String docTitle)
 	{
 		ArrayList<String> res = new ArrayList<String>();
-		String regex = "[-+.^:,?()\"\'@]";
+	    ArrayList<String> cleanlist = new ArrayList<>();
+		String regex = "[0-9][-+.^:,?()\"\'@]";
 			    
 			    if(!docTitle.equals(""))
-			    {			   
+			    {	
+			    	docTitle = docTitle.toLowerCase();
 			    	 Pattern pattern = Pattern.compile(regex);
 			    	    Matcher matcher = pattern.matcher(docTitle);
 			    	    docTitle = matcher.replaceAll("");
 			    	    
 			    	res = getPorterStemmer(tokenizeWithSpace(docTitle));
 			    	
+			    	 String regex1 = "[\\-\\+\\.\\^:,]";
+					    String regex2 = "[^\\w\\s]";
+					    if(res.size()>0)
+					    {
+					    	
+					    	for (String word : res) 
+					    	{
+					    		if(word.length()>1)
+					    		{
+					    			word = word.replaceAll(regex1, "");
+									word = word.replaceAll(regex2, "");
+									cleanlist.add(word);
+					    		}
+								
+							}
+					    }
+			    	
 			    }
 			  
 		
-	     return res;
+	     return cleanlist;
 	}
 	
 	public static ArrayList<String> tokenizeWithSpace(String rawData)

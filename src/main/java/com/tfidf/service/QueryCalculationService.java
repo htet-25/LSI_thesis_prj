@@ -16,7 +16,6 @@ import org.primefaces.model.DefaultStreamedContent;
 
 import com.database.util.ComperatorClass;
 import com.database.util.DataBaseConnection;
-
 import com.tfidf.dao.DocumentDao;
 import com.tfidf.dao.SVUDao;
 import com.tfidf.model.ComparisonPaperData;
@@ -42,30 +41,31 @@ public class QueryCalculationService {
 			SVUDao svudao = new SVUDao();
 			Matrix U = new Matrix(svudao.getSVUMatrixWithconstCount("U_MATRIX",con,threadshowvalue));
 			Matrix S = new Matrix(svudao.getSVUMatrix("SINGULAR_MATRIX",con));
-			S = S.inverse();
 			S = getdatabyConst(S, threadshowvalue);
+			S = S.inverse();
+			
+			U = getdatabyConst(U, threadshowvalue);
 			distinctWordlist = documentDao.getDistinctWordList(new WordCountSearchData(), con);
 			res = new double[distinctWordlist.size()][1];
 			
 			for(int i=0; i<distinctWordlist.size(); i++)
 			{
-				int count = 0;
 				for(int j=0; j<document.getWords().size(); j++)
 				{
+					
 					if(distinctWordlist.get(i).equalsIgnoreCase(document.getWords().get(j)))
 					{
-						res[i][0] = 1;
-						break;
-					}else
-						res[i][0] = 0;
-
+						res[i][0] += 1;
+					}
 				}
 			}
 			if(res.length != 0)
 			{
+				
 				Matrix q = new Matrix(res);
 				 q = q.transpose().times(U);
                  q = q.times(S);
+                 
                  reslist = calculateSamilarity(q , doclist);
 			}
 			
@@ -77,6 +77,18 @@ public class QueryCalculationService {
 		}
 			
 		return reslist;
+	}
+	
+	public int getCountBysameword(String word , ArrayList<String> wordList)
+	{
+		int res = 0 ;
+		for (String wd : wordList) 
+		{
+			if(word.equalsIgnoreCase(wd))
+				res+=1;
+		}
+		
+		return res;
 	}
 	
 	public Matrix getdatabyConst(Matrix m,int constcount)

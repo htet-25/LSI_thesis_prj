@@ -756,6 +756,39 @@ public class DocumentDao {
 		return true;
 	}
 	
+	public boolean resetVectorValues() throws SQLException
+	{
+		boolean flag = false;
+		
+		Connection con = null;
+		con = DataBaseConnection.getConnection();
+		PreparedStatement ps = null;
+		String resetQuery = "Truncate table PROCESS_VALUE";
+		String querymatrixA = "Truncate table MATRIXA";
+		String queryVmartix = "Truncate table V_MATRIX";
+		String querySingularMatrix = "Truncate table SINGULAR_MATRIX";
+		String queryMatrixu = "Truncate table U_MATRIX";
+		
+		ps = con.prepareStatement(querymatrixA);
+		ps.execute();
+		
+		ps = con.prepareStatement(queryVmartix);
+		ps.execute();
+		
+		ps = con.prepareStatement(querySingularMatrix);
+		ps.execute();
+		
+		ps = con.prepareStatement(queryMatrixu);
+		ps.execute();
+		
+		ps = con.prepareStatement(resetQuery);
+		ps.execute();
+
+		flag = true;
+		
+		return flag;
+	}
+	
 	public boolean deleteALlData() throws SQLException
 	{
 		String querydocument = "";

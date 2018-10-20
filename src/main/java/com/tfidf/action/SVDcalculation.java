@@ -187,8 +187,27 @@ public class SVDcalculation implements Serializable{
 			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "ERROR!", "Can't Process Data!"));
 			return null;
 		}
+				
+	}
+	
+	public String resetVectorValues()
+	{
+		DocumentDao docDao = new DocumentDao();
+		
+		try {
+			if(docDao.resetVectorValues())
+			{
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Reset Vector Values Successfully."));			
+			}else
+			{
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, "INFO!", "Can't reset!"));
+			}
 			
-			
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return null;
 	}
 	
 
