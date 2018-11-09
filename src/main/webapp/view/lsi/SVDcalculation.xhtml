@@ -8,9 +8,11 @@
 	template="/view/common/standardLayout.xhtml">
 	<ui:define name="content">
 		<h:form id="SVDcalculation" enctype="multipart/form-data">
+		<center>
 			<h1>
 				<h:outputText  value="SVD Calculation" />
 			</h1>
+			</center>
 			 <p:messages globalOnly="true" showDetail="true" showSummary="true" autoUpdate="true" closable="true" />
 			<p:separator styleClass="color:#006ECC"></p:separator>
 			<br></br>
@@ -25,7 +27,7 @@
 						action="#{svdcalculation.viewallDocument}" ajax="false" />
 				</h:panelGroup>
 
-				<p:outputLabel value="To convert document to matrix format" />
+				<p:outputLabel value="Create term document Matrix" />
 				<h:panelGroup>
 					<p:commandButton id="matrixformation"
 						value="Matrix Formation"
@@ -33,7 +35,7 @@
 						action="#{svdcalculation.showMatrix}" ajax="false" />
 				</h:panelGroup>							
 
-				<p:outputLabel value="Singular Value(Concept Matrix S)" />
+				<p:outputLabel value="To create Singular Matrix(Concept Matrix S)" />
 				<h:panelGroup>
 					<p:commandButton id="SingularValueMatrix"
 						value="Calculate S"
@@ -43,7 +45,7 @@
 						</p:commandButton>
 				</h:panelGroup>	
 
-				<p:outputLabel value="Eigenvector(Document Concept Matrix V)" />
+				<p:outputLabel value="To create Eigenvector(Document Concept Matrix V)" />
 				<h:panelGroup>
 					<p:commandButton id="EigenValueMatrix"
 						value="Calculate V"
@@ -55,7 +57,7 @@
 				</h:panelGroup>	
 
 				
-				<p:outputLabel value="Term Concept Matrix(U)" />
+				<p:outputLabel value="To create Term Concept Matrix(U)" />
 				<h:panelGroup>
 					<p:commandButton id="uMatrix"
 						value="Calculate U"
@@ -65,35 +67,34 @@
 						</p:commandButton>
 				</h:panelGroup>	
 				
+				
+				<p:outputLabel value="Enter k value" />
 				<h:panelGroup>
 				<p:inputNumber id="threadshowValue"  label="Threadshow Value" required="true"
 			    value="#{svdcalculation.tvalue}"/>						
 				<p:watermark for="threadshowValue" value="Enter Threadshow Value" id="watermark" />
 				</h:panelGroup>
-				<h:panelGroup>
+				</p:panelGrid>
+				<center>
 					<p:commandButton id="ProcessData"
 						value="Process"
 						styleClass="btn"
 						action="#{svdcalculation.processData}" ajax="false" />
-				</h:panelGroup>	
+				<p:spacer width="5"></p:spacer>
 				
-				<p:outputLabel value=" " />
-				<h:panelGroup>
 					<p:commandButton id="restartProcessValue"
 						value="Reset Vector Values"
 						styleClass="btn"
 						action="#{svdcalculation.resetVectorValues}" ajax="false" />
-				</h:panelGroup>		
-				
-					<p:outputLabel value=" " />
-				<h:panelGroup>
+				<p:spacer width="5"></p:spacer>
+
 					<p:commandButton id="restartTrainingPhase"
 						value="Restart the Training Phase"
 						styleClass="btn"
 						action="#{svdcalculation.deleteAllData}" ajax="false" />
-				</h:panelGroup>					
-																
-			</p:panelGrid>
+								
+													
+			</center>
 				
 		</h:form>
 	</ui:define>

@@ -62,7 +62,7 @@ public class DocumentDao {
 	public ArrayList<String> getdynamicHeaderList(Connection con) throws SQLException
 	{
 		ArrayList<String> res = new ArrayList<>();
-		res.add("word");
+		res.add(" ");
 		ArrayList<DocumentData> docuList = getDocumentList(con);
 		for (DocumentData documentData : docuList) {
 			res.add(documentData.getName());
@@ -181,7 +181,7 @@ public class DocumentDao {
 			 documentData.setId(rs.getInt("DOCUMENT_ID"));
 			 documentData.setAuthorName(rs.getString("AUTHOR_NAME"));
 			 documentData.setName(rs.getString("DOCUMENT_NAME"));
-			 documentData.setWords(getWordListbyparenId(documentData.getId()));
+			 documentData.setWords(getWordListbyparenId(documentData.getId(),con));
 			 
 			 wordList.add(documentData);
 		 }
@@ -495,27 +495,25 @@ public class DocumentDao {
 			 documentData.setName(rs.getString("DOCUMENT_NAME"));
 			 documentData.setDescription(rs.getString("description"));
 			 documentData.setFilepath(rs.getString("filepath"));
-			 documentData.setWords(getWordListbyparenId(documentData.getId()));
+			 documentData.setWords(getWordListbyparenId(documentData.getId(),con));
 			 documentData.setWordList(getWordDataListbyparenId(id,con));
 		 }
 		
 		return documentData;
 	}
 	
-	public void addWordList(ArrayList<DocumentData> docList) throws SQLException
+	public void addWordList(ArrayList<DocumentData> docList, Connection con) throws SQLException
 	{
 		for (DocumentData documentData : docList) 
 		{
-			documentData.setWords(getWordListbyparenId(documentData.getId()));
+			documentData.setWords(getWordListbyparenId(documentData.getId(),con));
 		}
 	}
 	
-	public  ArrayList<String> getWordListbyparenId(int parentid) throws SQLException
+	public  ArrayList<String> getWordListbyparenId(int parentid,Connection con) throws SQLException
 	{
 		ArrayList<String> wordList = new ArrayList<String>();
-		Connection con = null;
 		String query = "Select * from WORD_LIST where DOC_PARENT_ID = "+parentid;
-		con = DataBaseConnection.getConnection();
 		Statement st = con.createStatement();
 		 ResultSet rs = st.executeQuery(query);
 		 

@@ -152,10 +152,7 @@ public class TfidfAction implements Serializable
 
 	}
 	
-	public String showcalculateSVD()
-	{
-		return "SVDcalculation";
-	}
+
 	
 	public  void createFile(UploadedFile file) throws IOException {
 	

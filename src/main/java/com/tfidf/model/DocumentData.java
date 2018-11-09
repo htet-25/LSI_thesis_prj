@@ -1,12 +1,17 @@
 package com.tfidf.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import org.springframework.stereotype.Repository;
 
 @Repository
-public class DocumentData{
+public class DocumentData implements Serializable{
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	ArrayList<String> words;
 	 final public static String[] stopWordsList = 
 		{
