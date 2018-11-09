@@ -41,10 +41,10 @@ public class QueryCalculationService {
 			SVUDao svudao = new SVUDao();
 			Matrix U = new Matrix(svudao.getSVUMatrixWithconstCount("U_MATRIX",con,threadshowvalue));
 			Matrix S = new Matrix(svudao.getSVUMatrix("SINGULAR_MATRIX",con));
-			S = getdatabyConst(S, threadshowvalue);
+			S = getdatabyConstForS(S, threadshowvalue);
 			S = S.inverse();
 			
-			U = getdatabyConst(U, threadshowvalue);
+			U = getdatabyConstForU(U, threadshowvalue);
 			distinctWordlist = documentDao.getDistinctWordList(new WordCountSearchData(), con);
 			res = new double[distinctWordlist.size()][1];
 			
@@ -91,10 +91,23 @@ public class QueryCalculationService {
 		return res;
 	}
 	
-	public Matrix getdatabyConst(Matrix m,int constcount)
+	public Matrix getdatabyConstForU(Matrix m,int constcount)
 	{
 		Matrix res = new Matrix(m.getRowDimension(),constcount);
 		for(int i = 0; i<m.getRowDimension(); i++)
+		{
+			for(int j=0; j<constcount; j++)
+			{
+				res.set(i, j, m.get(i, j));
+			}
+		}
+		 return res;
+	}
+	
+	public Matrix getdatabyConstForS(Matrix m,int constcount)
+	{
+		Matrix res = new Matrix(constcount,constcount);
+		for(int i = 0; i<constcount; i++)
 		{
 			for(int j=0; j<constcount; j++)
 			{

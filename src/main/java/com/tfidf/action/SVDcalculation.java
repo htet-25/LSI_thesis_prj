@@ -50,37 +50,40 @@ public class SVDcalculation implements Serializable{
 		FacesContext facesContext = FacesContext.getCurrentInstance();
 		HttpSession session = (HttpSession) facesContext.getExternalContext().getSession(true);
 		previousbut =  (String) session.getAttribute("previousbut");
-		if(previousbut != null)
-		{
-			if(previousbut.equals("showmatrix"))
-			{
-				this.sbut = false;
-				this.ubut = true;
-				this.vbut = true;
-			}
-			else if(previousbut.equals("sbut"))
-			{
-				this.sbut = false;
-				this.vbut = false;
-				this.ubut = true;
-			}
-			else if(previousbut.equals("vbut"))
-			{
-				this.sbut = false;
-				this.vbut = false;
-				this.ubut = false;
-			}else
-			{
-				this.sbut = true;
-				this.ubut = true;
-				this.vbut = true;
-			}
-		}else
-		{
-			this.sbut = true;
-			this.ubut = true;
-			this.vbut = true;
-		}
+		this.sbut = false;
+		this.ubut = false;
+		this.vbut = false;
+//		if(previousbut != null)
+//		{
+//			if(previousbut.equals("showmatrix"))
+//			{
+//				this.sbut = false;
+//				this.ubut = true;
+//				this.vbut = true;
+//			}
+//			else if(previousbut.equals("sbut"))
+//			{
+//				this.sbut = false;
+//				this.vbut = false;
+//				this.ubut = true;
+//			}
+//			else if(previousbut.equals("vbut"))
+//			{
+//				this.sbut = false;
+//				this.vbut = false;
+//				this.ubut = false;
+//			}else
+//			{
+//				this.sbut = true;
+//				this.ubut = true;
+//				this.vbut = true;
+//			}
+//		}else
+//		{
+//			this.sbut = true;
+//			this.ubut = true;
+//			this.vbut = true;
+//		}
 		
 	}
 	

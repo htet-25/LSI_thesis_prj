@@ -58,7 +58,7 @@ public class ExtractRawDataService {
 			    	    myLine = matcher.replaceAll("");
 			    	res = getPorterStemmer(tokenizeWithSpace(myLine));
 			    	
-			    	  String regex1 = "[\\-\\+\\.\\^:,]";
+			    	  String regex1 = "[\\-\\+\\.\\;\\^:,]";
 					    String regex2 = "[^\\w\\s]";
 					    
 					    if(res.size()>0)
@@ -87,24 +87,6 @@ public class ExtractRawDataService {
 	     return cleanlist;
 	}
 	
-	public  ArrayList<String> extractWordsWithString(String myLine)
-	{
-		ArrayList<String> res = new ArrayList<String>();
-		String regex = "[0-9][-+.^:,?()\"\'@]";
-				    
-			    if(!myLine.equals(""))
-			    {			   
-			    	 Pattern pattern = Pattern.compile(regex);
-			    	    Matcher matcher = pattern.matcher(myLine);
-			    	    myLine = matcher.replaceAll("");
-			    	    
-			    	res = getPorterStemmer(tokenizeWithSpace(myLine));
-			    	
-			    }
-			    return res;
-
-	}
-	
 	public  ArrayList<String> extractWordsForTitle(String docTitle)
 	{
 		ArrayList<String> res = new ArrayList<String>();
@@ -120,7 +102,7 @@ public class ExtractRawDataService {
 			    	    
 			    	res = getPorterStemmer(tokenizeWithSpace(docTitle));
 			    	
-			    	 String regex1 = "[\\-\\+\\.\\^:,]";
+			    	 String regex1 = "[\\-\\+\\.\\;\\^:,]";
 					    String regex2 = "[^\\w\\s]";
 					    if(res.size()>0)
 					    {
@@ -142,6 +124,26 @@ public class ExtractRawDataService {
 		
 	     return cleanlist;
 	}
+	
+	public  ArrayList<String> extractWordsWithString(String myLine)
+	{
+		ArrayList<String> res = new ArrayList<String>();
+		String regex = "[0-9][-+.^:,?()\"\'@]";
+				    
+			    if(!myLine.equals(""))
+			    {			   
+			    	 Pattern pattern = Pattern.compile(regex);
+			    	    Matcher matcher = pattern.matcher(myLine);
+			    	    myLine = matcher.replaceAll("");
+			    	    
+			    	res = getPorterStemmer(tokenizeWithSpace(myLine));
+			    	
+			    }
+			    return res;
+
+	}
+	
+	
 	
 	public static ArrayList<String> tokenizeWithSpace(String rawData)
 	{
