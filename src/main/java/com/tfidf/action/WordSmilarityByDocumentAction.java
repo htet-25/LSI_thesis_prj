@@ -36,9 +36,10 @@ public class WordSmilarityByDocumentAction implements Serializable{
 	ArrayList<DocumentMatrixData> similarWordMatrixList;
 	LazyDocumentMatrixDataModel similarWordDataModel;
 	ArrayList<String> columnDocList;
+	List<HashMap<String, String>> dynamicDataList;
 
 	ArrayList<SameWordKeyValue> wordKeyValueList;
-	List<HashMap<String, String>> dynamicDataList;
+
 	ArrayList<ArrayList<DocumentMatrixData>> finalResult;
 	
 	
@@ -116,11 +117,18 @@ public class WordSmilarityByDocumentAction implements Serializable{
 		
 	}
 	
+	protected static String getSystemPath() {
+		String systemPath = FacesContext.getCurrentInstance().getExternalContext().getRealPath("/");
+		return systemPath;
+	}
+
+	
 	public String saveData()
 	{
 		MatrixDao matrixdao = new MatrixDao();
 		String res = "";
 		ArrayList<MatrixAData> matrixAlist = new ArrayList<>();
+		Connection con = (Connection) DataBaseConnection.getConnection();
 		if(columnDocList.size()>0 && dynamicDataList.size()>0)
 		{
 			for (HashMap<String, String> dynamiccolumn : dynamicDataList) 
@@ -135,7 +143,7 @@ public class WordSmilarityByDocumentAction implements Serializable{
 				matrixA.setColumndata(one_big_row.toString());
 				matrixAlist.add(matrixA);
 			}
-			if(matrixdao.insertMatrixA(matrixAlist))
+			if(matrixdao.insertMatrixA(matrixAlist , con))
 			{
 				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Save Matrix A List Successfully"));
 			}else

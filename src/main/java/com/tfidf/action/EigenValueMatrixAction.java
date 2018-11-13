@@ -66,6 +66,7 @@ public class EigenValueMatrixAction implements Serializable{
 		MatrixDao matrixdao = new MatrixDao();
 		String res = "";
 		ArrayList<SVUMatrixData> singularmatrixList = new ArrayList<>();
+		Connection con = (Connection) DataBaseConnection.getConnection();
 		if(eigenvalueMatrix.length>0)
 		{
 			for(int i=0; i<eigenvalueMatrix.length; i++)
@@ -80,7 +81,7 @@ public class EigenValueMatrixAction implements Serializable{
 				singularmatrixList.add(svumatrix);
 			}
 			
-			if(matrixdao.insertSVUMatrix(singularmatrixList ,"v_matrix"))
+			if(matrixdao.insertSVUMatrix(singularmatrixList ,"v_matrix",con))
 			{
 				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Save Vector Matrix  Successfully"));
 			}else

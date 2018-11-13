@@ -64,6 +64,7 @@ public class UMatrixByDocumentAction implements Serializable{
 		MatrixDao matrixdao = new MatrixDao();
 		String res = "";
 		ArrayList<SVUMatrixData> singularmatrixList = new ArrayList<>();
+		Connection con = (Connection) DataBaseConnection.getConnection();
 		if(umatrix.length>0)
 		{
 			for(int i=0; i<umatrix.length; i++)
@@ -78,7 +79,7 @@ public class UMatrixByDocumentAction implements Serializable{
 				singularmatrixList.add(svumatrix);
 			}
 			
-			if(matrixdao.insertSVUMatrix(singularmatrixList ,"u_matrix"))
+			if(matrixdao.insertSVUMatrix(singularmatrixList ,"u_matrix", con))
 			{
 				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Save U Matrix  Successfully"));
 			}else

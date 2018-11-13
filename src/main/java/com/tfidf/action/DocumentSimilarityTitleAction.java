@@ -28,7 +28,7 @@ public class DocumentSimilarityTitleAction implements Serializable
 	List<SetupData>documentCountList;
 	int docComparisonCount;
 	String documentTitle;
-	int threadingValue;
+	double threadingValue;
 	
 	public String getDocumentTitle() {
 		return documentTitle;
@@ -58,11 +58,11 @@ public class DocumentSimilarityTitleAction implements Serializable
 
 	
 
-	public int getThreadingValue() {
+	public double getThreadingValue() {
 		return threadingValue;
 	}
 
-	public void setThreadingValue(int threadingValue) {
+	public void setThreadingValue(double threadingValue) {
 		this.threadingValue = threadingValue;
 	}
 

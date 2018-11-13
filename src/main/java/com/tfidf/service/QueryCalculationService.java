@@ -1,5 +1,6 @@
 package com.tfidf.service;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
@@ -24,27 +25,30 @@ import com.tfidf.model.WordCountSearchData;
 
 import Jama.Matrix;
 
+
 public class QueryCalculationService {
     static DecimalFormat df = new DecimalFormat("#.0000");
 	
-	public ArrayList<ComparisonPaperData> getSimilarityResult(DocumentData document,int threadshowvalue) throws FileNotFoundException
+	public ArrayList<ComparisonPaperData> getSimilarityResult(DocumentData document,double threadshowvalue) throws FileNotFoundException
 	{
 		ArrayList<ComparisonPaperData> reslist = new ArrayList<>();
 		ArrayList<String>distinctWordlist = new ArrayList<>();
 		ArrayList<DocumentData> doclist = new ArrayList<>();
 		DocumentDao documentDao = new DocumentDao();
 		Connection con = DataBaseConnection.getConnection();
+		int tvalue = 0;
 		
 		double [][] res;
 		try {
 			doclist = documentDao.getAllDatawithProcessValue(con);
+			tvalue = doclist.get(0).getProcessValuelsit().size();
 			SVUDao svudao = new SVUDao();
-			Matrix U = new Matrix(svudao.getSVUMatrixWithconstCount("U_MATRIX",con,threadshowvalue));
+			Matrix U = new Matrix(svudao.getSVUMatrixWithconstCount("U_MATRIX",con, tvalue));
 			Matrix S = new Matrix(svudao.getSVUMatrix("SINGULAR_MATRIX",con));
-			S = getdatabyConstForS(S, threadshowvalue);
+			S = getdatabyConstForS(S, tvalue);
 			S = S.inverse();
 			
-			U = getdatabyConstForU(U, threadshowvalue);
+			U = getdatabyConstForU(U, tvalue);
 			distinctWordlist = documentDao.getDistinctWordList(new WordCountSearchData(), con);
 			res = new double[distinctWordlist.size()][1];
 			
@@ -66,7 +70,7 @@ public class QueryCalculationService {
 				 q = q.transpose().times(U);
                  q = q.times(S);
                  
-                 reslist = calculateSamilarity(q , doclist);
+                 reslist = calculateSamilarity(q , doclist ,threadshowvalue);
 			}
 			
 		} catch (SQLException e) {
@@ -123,7 +127,7 @@ public class QueryCalculationService {
 	}
 
 	
-	public static ArrayList<ComparisonPaperData> calculateSamilarity(Matrix query, ArrayList<DocumentData> doculist) throws FileNotFoundException
+	public static ArrayList<ComparisonPaperData> calculateSamilarity(Matrix query, ArrayList<DocumentData> doculist , double constvalue) throws FileNotFoundException
     {
        
         double totalnumerator = 0;
@@ -132,7 +136,7 @@ public class QueryCalculationService {
         double qsquare = 0;
         double tcosinesquareroot = 0;
         double tqcosinesquareroot = 0;
-        String finalresult = "";
+   
         ArrayList<ComparisonPaperData> rankinlist = new ArrayList<>();
     	String fileName = getSystemPath()+"/document/";
 
@@ -146,7 +150,10 @@ public class QueryCalculationService {
         for (DocumentData app:doculist)
         {
         	InputStream stream;
-			stream = new FileInputStream(fileName+app.getFilepath());
+        	File file = new File(fileName+app.getFilepath());
+        	if(file.exists())
+        		stream = new FileInputStream(fileName+app.getFilepath());
+        	else stream = null;
             ComparisonPaperData rank = new ComparisonPaperData();
             totalnumerator = 0;
             totalsquare = 0;
@@ -166,7 +173,15 @@ public class QueryCalculationService {
 			rank.setDownLoadFile( new DefaultStreamedContent(stream, "pdf", new Date().toString()+app.getFilepath()));
            // rank.setSimilarityValue(similarity);
             rank.setSimilarityValue(Double.valueOf(df.format(totalnumerator/tcosinesquareroot)));
-            rankinlist.add(rank);
+            if(constvalue > 0)
+            {
+            	if(constvalue <= rank.getSimilarityValue())
+                	rankinlist.add(rank);
+            }else
+            {
+            	rankinlist.add(rank);
+            }
+            	
            // finalresult = similarity +":"+app.getApp_name();
             //res.add(finalresult);
         }

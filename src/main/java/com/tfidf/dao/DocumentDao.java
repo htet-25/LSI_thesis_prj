@@ -62,7 +62,7 @@ public class DocumentDao {
 	public ArrayList<String> getdynamicHeaderList(Connection con) throws SQLException
 	{
 		ArrayList<String> res = new ArrayList<>();
-		res.add(" ");
+		res.add("word");
 		ArrayList<DocumentData> docuList = getDocumentList(con);
 		for (DocumentData documentData : docuList) {
 			res.add(documentData.getName());

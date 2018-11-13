@@ -55,7 +55,8 @@ public class SingularValueMatrixAction implements Serializable{
 			SingularValueService uservice = new SingularValueService();
 			
 			singularMatrix = uservice.calculateSingularMatrix(con);
-			columncount = singularMatrix[0].length;
+			if(singularMatrix != null)
+				columncount = singularMatrix[0].length;
 				
 	}
 	
@@ -64,6 +65,7 @@ public class SingularValueMatrixAction implements Serializable{
 		MatrixDao matrixdao = new MatrixDao();
 		String res = "";
 		ArrayList<SVUMatrixData> singularmatrixList = new ArrayList<>();
+		Connection con = (Connection) DataBaseConnection.getConnection();
 		if(singularMatrix.length>0)
 		{
 			for(int i=0; i<singularMatrix.length; i++)
@@ -78,7 +80,7 @@ public class SingularValueMatrixAction implements Serializable{
 				singularmatrixList.add(svumatrix);
 			}
 			
-			if(matrixdao.insertSVUMatrix(singularmatrixList ,"singular_matrix"))
+			if(matrixdao.insertSVUMatrix(singularmatrixList ,"singular_matrix", con))
 			{
 				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "Save Singular Matrix  Successfully"));
 			}else

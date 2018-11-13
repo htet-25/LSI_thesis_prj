@@ -12,13 +12,12 @@ import com.tfidf.model.SVUMatrixData;
 
 public class MatrixDao {
 	
-	public  boolean insertMatrixA(ArrayList<MatrixAData> matrixAList) {
-		Connection con = null;
+	public  boolean insertMatrixA(ArrayList<MatrixAData> matrixAList , Connection con) {
+	
 		PreparedStatement ps = null;
 		String query;
 		
 		try {
-			con = DataBaseConnection.getConnection();
 			
 			for (MatrixAData matrixA : matrixAList) {
 				query = " insert into MATRIXA (WORD,COLUMN_DATA) values (?,?)";
@@ -41,13 +40,11 @@ public class MatrixDao {
 		}
 	}
 	
-	public  boolean insertSVUMatrix(ArrayList<SVUMatrixData> matrixList, String tablename) {
-		Connection con = null;
+	public  boolean insertSVUMatrix(ArrayList<SVUMatrixData> matrixList, String tablename, Connection con) {
 		PreparedStatement ps = null;
 		String query;
 		
 		try {
-			con = DataBaseConnection.getConnection();
 			
 			for (SVUMatrixData matrixA : matrixList) {
 				query = "Insert into "+tablename+"(COLUMN_DATA) values (?)";

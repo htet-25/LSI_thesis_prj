@@ -45,7 +45,6 @@ public class ProcessValueDao {
 		
 		
 		try {
-			con = DataBaseConnection.getConnection();
 			Statement st = con.createStatement();
 			 ResultSet rs = st.executeQuery(query);
 			 

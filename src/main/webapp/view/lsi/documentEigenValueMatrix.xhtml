@@ -8,9 +8,11 @@
 	template="/view/common/standardLayout.xhtml">
 	<ui:define name="content">
 		<h:form id="singularValueForm">
+		<center>
 			<h1>
 				<h:outputText value="Eigen Values by Matrix View"  />
 			</h1>
+			</center>
 			 <p:messages globalOnly="true" showDetail="true" showSummary="true" autoUpdate="true" closable="true" />
 			<p:separator styleClass="color:#006ECC"></p:separator>
 			<br></br>
@@ -19,7 +21,7 @@
 			<div class="ui-grid-row">
 			</div>			
 			</div>
-				<p:scrollPanel style="width:500px;height:450px">
+				<p:scrollPanel style="width:700px;height:450px">
 			 <h:panelGrid cellpadding="7" columns="#{eigenValueAction.columncount}" >
        		  <c:forEach var="row"  items="#{eigenValueAction.eigenvalueMatrix}">
 

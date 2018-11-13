@@ -9,40 +9,43 @@
 	<ui:define name="content">
 		<h:form id="userRegistrationCompleteForm"
 			enctype="multipart/form-data">
+			<center>
 			<h1>
 				<h:outputText value="Search Results" />
 			</h1>
+			</center>
+			<center>
 			<p:scrollPanel style="width:900px;height:600px">
 			<p:messages globalOnly="true" showDetail="false" showSummary="true"
 				autoUpdate="true" />
 			<p:separator></p:separator>
 			<ui:repeat id="survey-repeat" value="#{documentSimilarityResultAction.resultList}" var="res">
-			<p:panelGrid  columns="2"
+			<p:panelGrid  columns="4"
 				columnClasses="width-30, width-70" layout="grid">
 				
 				 
 				
-				<p:outputLabel style="font-size:20px"
+				<p:outputLabel style="font-weight:bold"
 					value="Document Code" />
-				<h:outputText id="docCode"
+				<h:outputText id="docCode" style="font-weight:bold"
 					value="#{res.code}" />
 
-				<p:outputLabel
+				<p:outputLabel style="font-weight:bold"
 					value="Document Name" />
-				<h:outputText id="docName"
+				<h:outputText id="docName" style="font-weight:bold"
 					value="#{res.label}" />
 					
-					<p:outputLabel
+					<p:outputLabel style="font-weight:bold"
 					value="Author Name" />
-				<h:outputText id="authorName"
+				<h:outputText id="authorName" style="font-weight:bold"
 					value="#{res.authorName}" />
 
-				<p:outputLabel
+				<p:outputLabel style="font-weight:bold"
 					value="Similarity Result" />
-				<h:outputText id="gender"
+				<h:outputText id="gender" style="font-weight:bold"
 					value="#{res.similarityValue}" />
 					
-					<p:outputLabel value="Document File" />
+					<p:outputLabel value="Document File" style="font-weight:bold" />
 
 		   			 <p:commandButton value="Download" ajax="false" onclick="PrimeFaces.monitorDownload(start, stop);" icon="ui-icon-arrowthick-1-s">
 		        		<p:fileDownload value="#{res.downLoadFile}" />
@@ -52,6 +55,7 @@
 			</p:panelGrid>
 			</ui:repeat> 
 			</p:scrollPanel>
+			</center>
 		</h:form>
 	</ui:define>
 </ui:composition>

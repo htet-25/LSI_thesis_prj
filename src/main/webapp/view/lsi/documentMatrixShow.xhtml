@@ -15,19 +15,16 @@
 			<p:separator styleClass="color:#006ECC"></p:separator>
 			<br></br>
 			
-	 <div class="ui-grid">
-			<div class="ui-grid-row">
-			<div class="ui-grid-col-2-responsive">
+
 				<center>
 				<h2>
 					<h:outputText value="Same Word Count List by each Document" />
 				</h2>
-				</center>
-				</div> 
+				
+		
 				
 			
-			</div>			
-			</div>
+		
 			
 
 			<p:dataTable id="table" scrollWidth="70%" scrollHeight="350" scrollable="true" value="#{wordCountSimilarityAction.dynamicDataList}" var="wordCount"
@@ -36,7 +33,8 @@
                                       #{wordCount.get(id)}
                             </p:columns>
 			</p:dataTable>
-
+</center>
+<center>
 		<p:commandButton id="back"
 						value="Back"
 						action="SVDcalculation" 
@@ -52,6 +50,7 @@
 					 immediate="true" ajax="false">
 		 
 		</p:commandButton>
+		</center>
 		</h:form>
 	</ui:define>
 </ui:composition>
