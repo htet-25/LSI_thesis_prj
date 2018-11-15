@@ -47,8 +47,8 @@
 					<p:commandButton id="SingularValueMatrix"
 						value="Calculate S"
 						styleClass="btn"
-						action="#{svdcalculation.showSingularValue}" ajax="false" disabled="#{svdcalculation.sbut}"  >
-					<f:setPropertyActionListener value="#{false}" target="#{svdcalculation.sbut}"/>   
+						action="#{svdcalculation.exportSingularMatrix}" ajax="false"  >
+					
 						</p:commandButton>
 				
 			
@@ -63,8 +63,8 @@
 					<p:commandButton id="EigenValueMatrix"
 						value="Calculate V"
 						styleClass="btn"
-						action="#{svdcalculation.showEigenValueMatrix}" ajax="false" disabled="#{svdcalculation.vbut}" >
-					<f:setPropertyActionListener value="#{false}" target="#{svdcalculation.vbut}"/>   
+						action="#{svdcalculation.exportVectorMatrix}" ajax="false" >
+   
 						
 						</p:commandButton>
 	
@@ -80,8 +80,8 @@
 					<p:commandButton id="uMatrix"
 						value="Calculate U"
 						styleClass="btn"
-						action="#{svdcalculation.calculateUMatrix}" ajax="false" disabled="#{svdcalculation.ubut}" >
-						<f:setPropertyActionListener value="#{false}" target="#{svdcalculation.ubut}"/>
+						action="#{svdcalculation.exportUMatrix}" ajax="false" >
+						
 						</p:commandButton>
 		
 					<p:commandButton id="savematrixU"

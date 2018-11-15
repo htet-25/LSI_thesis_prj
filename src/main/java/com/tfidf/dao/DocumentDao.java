@@ -570,7 +570,6 @@ public class DocumentDao {
 		
 		
 		try {
-			con = DataBaseConnection.getConnection();
 			Statement st = con.createStatement();
 			 ResultSet rs = st.executeQuery(query);
 			 ProcessValueDao processvalueDao = new ProcessValueDao();
@@ -651,7 +650,6 @@ public class DocumentDao {
 	{
 		ArrayList<String> wordList = new ArrayList<String>();
 		String query = "Select distinct(word_name) from WORD_LIST order by WORD_NAME;";
-		con = DataBaseConnection.getConnection();
 		Statement st = con.createStatement();
 		 ResultSet rs = st.executeQuery(query);
 		 

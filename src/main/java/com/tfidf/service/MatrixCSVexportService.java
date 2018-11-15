@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -33,6 +34,37 @@ public class MatrixCSVexportService {
 //		writeExcelToResponse(context, workbook, "schoolList"+new Date().getTime());
 //	
 //	}
+	 DecimalFormat df = new DecimalFormat("#.0000");
+	 public void writeMatrixToResponse(ExternalContext externalContext,double[][]matrix, String filename) throws IOException {
+		 OutputStream out = externalContext.getResponseOutputStream();
+	     Writer writer = new OutputStreamWriter(out);
+	     CSVWriter csvwriter = new CSVWriter(writer);
+	     List<String[]> data = new ArrayList<String[]>();
+	     
+	     if(matrix.length > 0)
+	     {
+	    	 for (int i = 0; i < matrix.length; i++) 
+	         {
+	             String[] row = new String[matrix[i].length];
+	             for (int j = 0; j < matrix[i].length; j++)
+	             {
+	                 row[j] = String.valueOf(df.format(matrix[i][j]));
+	             }
+	             data.add(row);
+	         }
+	     } 
+	    	externalContext.setResponseContentType("text/csv");
+	    	externalContext.setResponseHeader("Content-Disposition", "attachment; filename="+filename);
+	    	externalContext.addResponseCookie(Constants.DOWNLOAD_COOKIE, "true", Collections.<String, Object>emptyMap());
+	    	csvwriter.writeAll(data);
+	    	
+
+	    	csvwriter.close();
+	    	
+	        out.close();
+	        externalContext.responseFlushBuffer();        	       
+	       
+	    }
 	
 	
 	 public void writeExcelToResponse(ExternalContext externalContext,ArrayList<String> columnDocList,List<HashMap<String, String>> dynamicDataList) throws IOException {

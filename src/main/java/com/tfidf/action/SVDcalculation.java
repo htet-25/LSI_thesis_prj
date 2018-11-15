@@ -62,12 +62,12 @@ public class SVDcalculation implements Serializable{
 	@PostConstruct
 	public void init()
 	{
-		FacesContext facesContext = FacesContext.getCurrentInstance();
-		HttpSession session = (HttpSession) facesContext.getExternalContext().getSession(true);
-		previousbut =  (String) session.getAttribute("previousbut");
+		//FacesContext facesContext = FacesContext.getCurrentInstance();
+		/*HttpSession session = (HttpSession) facesContext.getExternalContext().getSession(true);*/
+		/*previousbut =  (String) session.getAttribute("previousbut");
 		this.sbut = false;
 		this.ubut = false;
-		this.vbut = false;
+		this.vbut = false;*/
 //		if(previousbut != null)
 //		{
 //			if(previousbut.equals("showmatrix"))
@@ -150,6 +150,48 @@ public class SVDcalculation implements Serializable{
 		this.downLoadFile = downLoadFile;
 	}
 
+	public String exportSingularMatrix() throws IOException
+	{
+		double [][] singularmatrix ;
+		FacesContext facesContext = FacesContext.getCurrentInstance();
+		Connection con = (Connection) DataBaseConnection.getConnection();
+		SingularValueService uservice = new SingularValueService();
+		
+		singularmatrix = uservice.calculateSingularMatrix(con);
+		MatrixCSVexportService exportservice = new MatrixCSVexportService();
+		exportservice.writeMatrixToResponse(facesContext.getExternalContext(), singularmatrix, "singularMatrix.csv");
+		
+		return null;
+	}
+	
+	public String exportVectorMatrix() throws IOException
+	{
+		double [][] eigenvalueMatrix ;
+		FacesContext facesContext = FacesContext.getCurrentInstance();
+		Connection con = (Connection) DataBaseConnection.getConnection();
+		EigenVectorMatrixService vservice = new EigenVectorMatrixService();
+		
+		eigenvalueMatrix = vservice.caculateVmatrix(con);
+		
+		MatrixCSVexportService exportservice = new MatrixCSVexportService();
+		exportservice.writeMatrixToResponse(facesContext.getExternalContext(), eigenvalueMatrix, "VectorMatrix.csv");
+		
+		return null;
+	}
+	
+	public String exportUMatrix() throws IOException
+	{
+		double [][] umatrixexport ;
+		Connection con = (Connection) DataBaseConnection.getConnection();
+		UMatrixService uservice = new UMatrixService();
+		FacesContext facesContext = FacesContext.getCurrentInstance();
+		
+		umatrixexport = uservice.caculateUmatrix(con);
+		MatrixCSVexportService exportservice = new MatrixCSVexportService();
+		exportservice.writeMatrixToResponse(facesContext.getExternalContext(), umatrixexport, "UMatrix.csv");
+		
+		return null;
+	}
 
 
 	public String exportMatrixA() throws IOException
