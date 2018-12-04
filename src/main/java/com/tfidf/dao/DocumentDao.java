@@ -535,7 +535,6 @@ public class DocumentDao {
 		
 		
 		try {
-			con = DataBaseConnection.getConnection();
 			Statement st = con.createStatement();
 			 ResultSet rs = st.executeQuery(query);
 			 
@@ -628,7 +627,6 @@ public class DocumentDao {
 	{
 		ArrayList<WordData> wordList = new ArrayList<WordData>();
 		String query = "Select * from WORD_LIST where DOC_PARENT_ID = "+parentid;
-		con = DataBaseConnection.getConnection();
 		Statement st = con.createStatement();
 		 ResultSet rs = st.executeQuery(query);
 		 

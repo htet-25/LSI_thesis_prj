@@ -10,7 +10,7 @@
 		<h:form id="documentSimilarityTitleForm" enctype="multipart/form-data">
 		<center>
 			<h1 style="color:#006ECC">
-				<h:outputText  value="Document Similarity" />
+				<h:outputText  value="Finding Document Similarity" />
 			</h1>
 			</center>
 			 <p:messages globalOnly="true" showDetail="true" showSummary="true" autoUpdate="true" closable="true" />
@@ -19,7 +19,7 @@
 			<p:panelGrid id="basicInformationGrid" columns="2"
 				columnClasses="width-20, width-80" layout="grid">
 					
-				<p:outputLabel value="Any to Search" />
+				<p:outputLabel value="Enter Any Text" />
 				<h:panelGroup>
 				 <p:growl id="messages" showDetail="true" />
  				<p:inputTextarea id="title" rows="4" cols="40" required="true"   autoResize="false" value="#{documentSimilarityTitleAction.documentTitle}" />
@@ -38,6 +38,7 @@
 				</h:panelGroup>
 																			
 			</p:panelGrid>
+			<center>
 				<p:commandButton id="Find"
 						value="Search"
 						update=":documentSimilarityTitleForm"
@@ -52,6 +53,7 @@
 						update="documentSimilarityTitleForm" immediate="true" ajax="false">
 						<p:resetInput target="@form" />
 					</p:commandButton>	
+					</center>
 			<br></br>
 		</h:form>
 	</ui:define>

@@ -30,65 +30,73 @@
 
 				<p:outputLabel value="Create term document Matrix" />
 				
+				<p:commandButton id="matrixsave"
+						value="Calculate Matrix A"
+						styleClass="btn"
+						action="#{svdcalculation.saveMatrixA}" ajax="false" />
+				
+				
 					<p:commandButton id="matrixformation"
-						value="Matrix Formation"
+						value="View Matrix A"
 						styleClass="btn"
 						action="#{svdcalculation.exportMatrixA}" ajax="false" />
 			
 				
-					<p:commandButton id="matrixsave"
-						value="Save Matrix"
-						styleClass="btn"
-						action="#{svdcalculation.saveMatrixA}" ajax="false" />
-								
+													
 
 				<p:outputLabel value="To create Singular Matrix(Concept Matrix S)" />
 				
+				<p:commandButton id="savematrixS"
+						value="Calculate Matrix S"
+						styleClass="btn"
+						action="#{svdcalculation.saveMatrixS}" ajax="false" />
+			
+				
 					<p:commandButton id="SingularValueMatrix"
-						value="Calculate S"
+						value="View Matrix S"
 						styleClass="btn"
 						action="#{svdcalculation.exportSingularMatrix}" ajax="false"  >
 					
 						</p:commandButton>
 				
 			
-					<p:commandButton id="savematrixS"
-						value="Save Matrix S"
-						styleClass="btn"
-						action="#{svdcalculation.saveMatrixS}" ajax="false" />
-			
+					
 
 				<p:outputLabel value="To create Eigenvector(Document Concept Matrix V)" />
+				
+				<p:commandButton id="savematrixV"
+						value="Calculate Matrix V"
+						styleClass="btn"
+						action="#{svdcalculation.saveMatrixV}" ajax="false" />
+				
 		
 					<p:commandButton id="EigenValueMatrix"
-						value="Calculate V"
+						value="View Matrix V"
 						styleClass="btn"
 						action="#{svdcalculation.exportVectorMatrix}" ajax="false" >
    
 						
 						</p:commandButton>
 	
-					<p:commandButton id="savematrixV"
-						value="Save Matrix V"
-						styleClass="btn"
-						action="#{svdcalculation.saveMatrixV}" ajax="false" />
-		
+							
 
 				
 				<p:outputLabel value="To create Term Concept Matrix(U)" />
+				
+				<p:commandButton id="savematrixU"
+						value="Calculate Matrix U"
+						styleClass="btn"
+						action="#{svdcalculation.saveMatrixU}" ajax="false" />
+		
 		
 					<p:commandButton id="uMatrix"
-						value="Calculate U"
+						value="View Matrix U"
 						styleClass="btn"
 						action="#{svdcalculation.exportUMatrix}" ajax="false" >
 						
 						</p:commandButton>
 		
-					<p:commandButton id="savematrixU"
-						value="Save Matrix U"
-						styleClass="btn"
-						action="#{svdcalculation.saveMatrixU}" ajax="false" />
-		
+					
 				
 				
 				<p:outputLabel value="Enter k value" />

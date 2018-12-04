@@ -7,7 +7,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
-import com.database.util.DataBaseConnection;
 import com.tfidf.model.ProcessValue;
 
 public class ProcessValueDao {
@@ -16,7 +15,6 @@ public class ProcessValueDao {
 	{
 		String query = "";
 		try {
-		con = DataBaseConnection.getConnection();
 		PreparedStatement ps = null;
 		 query = " insert into PROCESS_VALUE (PARENT_ID, PROCESS_VALUE ) values (?,?)";
 		for (ProcessValue processvalue : processvaluelsit) {

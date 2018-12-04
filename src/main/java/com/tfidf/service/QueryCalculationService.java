@@ -169,6 +169,7 @@ public class QueryCalculationService {
             tcosinesquareroot = tcosinesquareroot * tqcosinesquareroot;
             totalsquare = totalsquare + qsquare;
             similarity = Double.valueOf(df.format(totalnumerator/tcosinesquareroot));
+            rank.setCode(app.getCode());
             rank.setLabel(app.getCode()+" "+ app.getDescription());
 			rank.setDownLoadFile( new DefaultStreamedContent(stream, "pdf", new Date().toString()+app.getFilepath()));
            // rank.setSimilarityValue(similarity);
