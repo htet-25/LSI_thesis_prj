@@ -132,7 +132,6 @@ public class QueryCalculationService {
        
         double totalnumerator = 0;
         double totalsquare = 0;
-        double similarity = 0;
         double qsquare = 0;
         double tcosinesquareroot = 0;
         double tqcosinesquareroot = 0;
@@ -168,20 +167,26 @@ public class QueryCalculationService {
             tcosinesquareroot = Math.sqrt(totalsquare);
             tcosinesquareroot = tcosinesquareroot * tqcosinesquareroot;
             totalsquare = totalsquare + qsquare;
-            similarity = Double.valueOf(df.format(totalnumerator/tcosinesquareroot));
+       
             rank.setCode(app.getCode());
-            rank.setLabel(app.getCode()+" "+ app.getDescription());
+            rank.setAuthorName(app.getAuthorName());
+            rank.setLabel(app.getName());
 			rank.setDownLoadFile( new DefaultStreamedContent(stream, "pdf", new Date().toString()+app.getFilepath()));
            // rank.setSimilarityValue(similarity);
-            rank.setSimilarityValue(Double.valueOf(df.format(totalnumerator/tcosinesquareroot)));
-            if(constvalue > 0)
-            {
-            	if(constvalue <= rank.getSimilarityValue())
-                	rankinlist.add(rank);
-            }else
-            {
-            	rankinlist.add(rank);
-            }
+			if(tcosinesquareroot != 0)
+			{
+				rank.setSimilarityValue(Double.valueOf(df.format(totalnumerator/tcosinesquareroot)));
+				if(constvalue > 0)
+	            {
+	            	if(constvalue <= rank.getSimilarityValue())
+	                	rankinlist.add(rank);
+	            }else
+	            {
+	            	rankinlist.add(rank);
+	            }
+
+			}
+            
             	
            // finalresult = similarity +":"+app.getApp_name();
             //res.add(finalresult);
