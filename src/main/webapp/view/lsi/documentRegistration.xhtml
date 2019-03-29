@@ -20,10 +20,10 @@
 			<p:panelGrid id="basicInformationGrid" columns="2"
 				columnClasses="width-20, width-80" layout="grid">
 
-				<p:outputLabel value="Document ID"
+				<p:outputLabel value="Document Code"
 					styleClass="required" />
 				<h:panelGroup>
-					<p:inputText id="id" label="Document ID" required="true" readonly="true"
+					<p:inputText id="id" label="Document Code" required="true" readonly="true"
 						maxlength="50" styleClass="width-30"
 						value="#{tfIdfSaveAction.docId}">
 						<f:validateLength maximum="50" />
@@ -31,12 +31,11 @@
 					<p:message for="id" />
 				</h:panelGroup>
 
-				<p:outputLabel value="Document Name" />
+				<p:outputLabel value="Document Title" />
 				<h:panelGroup>
-					<p:inputText id="name" label="Document Title" maxlength="50"
+					<p:inputText id="name" label="Document Title" 
 						styleClass="width-30"
 						value="#{tfIdfSaveAction.document.name}">
-						<f:validateLength maximum="50" />
 					</p:inputText>
 					<p:message for="name" />
 				</h:panelGroup>							
@@ -54,7 +53,7 @@
 
 		
 				
-				<p:outputLabel value="Paper Upload : " />
+				<p:outputLabel value="Document File Upload : " />
 				<h:panelGroup>
 				 <p:growl id="messages" showDetail="true" />
  				<p:fileUpload allowTypes="/(\.)(pdf)$/" value="#{tfIdfSaveAction.docFile}" mode="simple" skinSimple="true"/>

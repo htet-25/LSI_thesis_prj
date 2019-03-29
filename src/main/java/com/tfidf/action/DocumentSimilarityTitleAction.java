@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import javax.annotation.PostConstruct;
+import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
@@ -111,8 +112,16 @@ public class DocumentSimilarityTitleAction implements Serializable
 			ArrayList<ComparisonPaperData> compareRatingList = new ArrayList<ComparisonPaperData>();
 			QueryCalculationService calculationservice = new QueryCalculationService();
 			compareRatingList = calculationservice.getSimilarityResult(document, threadingValue);
-			FacesContext.getCurrentInstance().getExternalContext().getFlash().put("documentSimilarityRanking", compareRatingList);
-			return "documentSimilarityResult" ;
+			if(compareRatingList.size() > 0)
+			{
+				FacesContext.getCurrentInstance().getExternalContext().getFlash().put("documentSimilarityRanking", compareRatingList);
+				return "documentSimilarityResult" ;
+			}else
+			{
+				FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "INFO!", "There are no similar documents!"));
+				return null;
+			}
+			
 	}
 	
 	public List<SetupData> getDocumentCount()

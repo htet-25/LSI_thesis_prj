@@ -50,9 +50,10 @@ public class SingularValueService {
 				
 				for (int r=0; r < singularMatrix.getRowDimension(); r++) {
 					
+					if(r==99)
 					 for (int c=0; c<singularMatrix.getColumnDimension(); c++) {
-			    	
-						 singularMatrix .set(r, c, Double.parseDouble((df.format(singularMatrix.get(r, c)))));
+						 if(c==99)
+							 singularMatrix .set(r, c, Double.parseDouble((df.format(singularMatrix.get(r, c)))));
 						
 			     }
 			 }

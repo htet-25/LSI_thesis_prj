@@ -7,7 +7,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
-import com.database.util.DataBaseConnection;
 import com.tfidf.model.ProcessValue;
 
 public class ProcessValueDao {
