@@ -48,9 +48,7 @@ public class DocumentDao {
 				      
 			    con.close();
 			    return true;
-			
-			
-			
+						
 		} catch (SQLException ex) {
 			System.out.println("doc Registration error -->" + ex.getMessage());
 			return false;
@@ -535,7 +533,6 @@ public class DocumentDao {
 		
 		
 		try {
-			con = DataBaseConnection.getConnection();
 			Statement st = con.createStatement();
 			 ResultSet rs = st.executeQuery(query);
 			 

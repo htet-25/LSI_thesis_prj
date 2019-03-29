@@ -16,7 +16,6 @@ public class ProcessValueDao {
 	{
 		String query = "";
 		try {
-		con = DataBaseConnection.getConnection();
 		PreparedStatement ps = null;
 		 query = " insert into PROCESS_VALUE (PARENT_ID, PROCESS_VALUE ) values (?,?)";
 		for (ProcessValue processvalue : processvaluelsit) {
